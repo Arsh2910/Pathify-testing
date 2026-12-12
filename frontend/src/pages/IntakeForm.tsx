@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import useRoadmapStore from '../store/roadmapStore';
 
 const timeframeOptions = [
@@ -121,234 +121,39 @@ export default function IntakeForm() {
     }
   };
 
-  return (
-    <div className="page-bg min-h-screen px-5 pt-16 pb-6 flex items-start justify-center">
-      <div className="intake-shell animate-fade-in">
-
-        {/* Header */}
-        <div className="intake-header">
-          <h1>New roadmap</h1>
-          <p>Start with a template or enter your own learning goal.</p>
+  return <main className="planner">
+    <Link to="/" className="back-link">← My learning</Link>
+    <h1>New roadmap</h1>
+    <div className="planner-layout">
+      <form className="card-flat" onSubmit={handleSubmit}>
+        <label>Learning goal
+          <textarea className="input-field" required minLength={3} maxLength={100} value={goal}
+            placeholder="What do you want to learn?" onChange={e=>{setGoal(e.target.value);setSelectedBlueprint(null);setError('')}}/>
+        </label>
+        <fieldset><legend>Current level</legend>
+          {['beginner','intermediate','advanced'].map(level=>
+            <button key={level} type="button" aria-pressed={level===skillLevel} onClick={()=>setSkillLevel(level)}>{level}</button>)}
+        </fieldset>
+        <fieldset><legend>Time to finish</legend>
+          {timeframeOptions.map(t=><button type="button" key={t.value} aria-pressed={targetTimeframe===t.value} onClick={()=>setTargetTimeframe(t.value)}>{t.value}</button>)}
+        </fieldset>
+        <div className="pace">
+          <label>Hours per day<input className="input-field" aria-label="Hours per day" type="number" min=".5" max="16" step=".5" required
+            value={hoursPerDay || ''} onChange={e=>setHoursPerDay(Number(e.target.value))}/></label>
+          <span aria-live="polite">{hoursPerDay>=.5 && hoursPerDay<=16 ? hoursPerDay*7 + ' hours per week at this pace' : 'Choose between 0.5 and 16 hours.'}</span>
         </div>
-
-        {/* Curated Trail Blueprints */}
-        <div className="intake-blueprints">
-          <div className="flex items-center justify-between mb-3 px-1">
-            <span style={{ fontFamily: 'Hanken Grotesk', fontSize: '11px', fontWeight: 700, color: 'var(--th-primary-container)', letterSpacing: '0.08em' }}>
-              TEMPLATES
-            </span>
-            <span className="text-[11px] opacity-60">Select to fill the form</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {BLUEPRINTS.map((b) => {
-              const isSelected = selectedBlueprint === b.id;
-              return (
-                <button type="button" aria-pressed={isSelected}
-                  key={b.id}
-                  onClick={() => handleSelectBlueprint(b)}
-                  className="text-left p-2.5 rounded-xl border cursor-pointer transition hover:scale-[1.01]"
-                  style={{
-                    background: isSelected
-                      ? 'color-mix(in srgb, var(--th-primary-container) 12%, var(--th-surface-container-low))'
-                      : 'var(--th-surface-container-low)',
-                    borderColor: isSelected
-                      ? 'var(--th-primary-container)'
-                      : 'var(--th-outline-variant)',
-                  }}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="material-symbols-outlined"
-                        style={{
-                          fontSize: '18px',
-                          color: isSelected ? 'var(--th-primary-container)' : 'var(--th-muted)',
-                        }}
-                      >
-                        {b.icon}
-                      </span>
-                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-black/5 dark:bg-white/5 opacity-70">
-                        {b.category}
-                      </span>
-                    </div>
-                    {isSelected && (
-                      <span className="material-symbols-outlined text-xs text-emerald-500" style={{ fontSize: '16px' }}>
-                        check_circle
-                      </span>
-                    )}
-                  </div>
-                  <p
-                    className="text-xs font-semibold mt-1.5 line-clamp-1"
-                    style={{ fontFamily: 'Manrope, sans-serif', color: 'var(--th-on-surface)' }}
-                  >
-                    {b.goal}
-                  </p>
-                  <p className="text-[10px] opacity-60 mt-0.5">
-                    {b.timeframe} · {b.hoursPerDay}h/day · {b.skillLevel}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Form Card */}
-        <div className="card-flat intake-form-card">
-          {error && (
-            <div
-              className="flex items-center gap-2 p-3 rounded-lg mb-6"
-              style={{ background: 'color-mix(in srgb, var(--th-error-container) 50%, transparent)', border: '1px solid color-mix(in srgb, var(--th-error) 25%, transparent)' }}
-            >
-              <span className="material-symbols-outlined" style={{ color: 'var(--th-error)', fontSize: '18px' }}>error</span>
-              <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '13px', color: 'var(--th-on-error-container)' }}>{error}</p>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-7">
-
-            {/* Goal */}
-            <div>
-              <label className="block mb-2" style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', fontWeight: 700, color: 'var(--th-on-surface-variant)', letterSpacing: '0.08em' }}>
-                LEARNING GOAL
-              </label>
-              <input
-                type="text"
-                className="input-field"
-                  placeholder="e.g., Learn conversational Spanish"
-                value={goal}
-                onChange={(e) => setGoal(e.target.value)}
-                required minLength={3} maxLength={100}
-              />
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold text-gray-500 mr-1">Inspiration:</span>
-                {[
-                  'Master React & Next.js',
-                  'Learn Python for AI/ML',
-                  'System Design & Microservices',
-                  'Docker & Kubernetes',
-                  'Conversational Spanish',
-                ].map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setGoal(s)}
-                    className="px-2.5 py-1 rounded-full text-xs transition-colors cursor-pointer"
-                    style={{
-                      background: 'var(--th-surface-container)',
-                      color: 'var(--th-on-surface-variant)',
-                      border: '1px solid var(--th-outline-variant)',
-                      fontFamily: 'Hanken Grotesk',
-                    }}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-              <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', color: 'var(--th-muted)', marginTop: '8px' }}>
-                Be specific — the more detail, the better your roadmap.
-              </p>
-            </div>
-
-            {/* Timeframe */}
-            <div>
-              <label className="block mb-3" style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', fontWeight: 700, color: 'var(--th-on-surface-variant)', letterSpacing: '0.08em' }}>
-                TARGET TIMEFRAME
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {timeframeOptions.map((opt) => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => setTargetTimeframe(opt.value)}
-                    className="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200"
-                    style={{
-                      fontFamily: 'Hanken Grotesk',
-                      fontWeight: 600,
-                      background: targetTimeframe === opt.value
-                        ? 'color-mix(in srgb, var(--th-primary-container) 15%, transparent)'
-                        : 'var(--th-surface-container)',
-                      color: targetTimeframe === opt.value ? 'var(--th-primary-container)' : 'var(--th-on-surface-variant)',
-                      border: `1px solid ${targetTimeframe === opt.value ? 'color-mix(in srgb, var(--th-primary-container) 40%, transparent)' : 'var(--th-outline-variant)'}`,
-                    }}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Skill + Hours */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block mb-2" style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', fontWeight: 700, color: 'var(--th-on-surface-variant)', letterSpacing: '0.08em' }}>
-                  SKILL LEVEL
-                </label>
-                <div className="flex flex-col gap-2">
-                  {['beginner', 'intermediate', 'advanced'].map((level) => (
-                    <label
-                      key={level}
-                      className="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all duration-200"
-                      style={{
-                        background: skillLevel === level
-                          ? 'color-mix(in srgb, var(--th-primary-container) 10%, transparent)'
-                          : 'var(--th-surface-container)',
-                        border: `1px solid ${skillLevel === level
-                          ? 'color-mix(in srgb, var(--th-primary-container) 30%, transparent)'
-                          : 'var(--th-outline-variant)'}`,
-                      }}
-                    >
-                      <input
-                        type="radio" name="skillLevel" value={level}
-                        checked={skillLevel === level} onChange={() => setSkillLevel(level)}
-                        style={{ accentColor: 'var(--th-primary-container)' }}
-                      />
-                      <span style={{ fontFamily: 'Hanken Grotesk', fontSize: '14px', color: skillLevel === level ? 'var(--th-primary-container)' : 'var(--th-on-surface-variant)', textTransform: 'capitalize' }}>
-                        {level}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block mb-2" style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', fontWeight: 700, color: 'var(--th-on-surface-variant)', letterSpacing: '0.08em' }}>
-                  HOURS PER DAY
-                </label>
-                <input
-                  type="number" aria-label="Hours per day" className="input-field"
-                  min="0.5" max="16" step="0.5"
-                  value={hoursPerDay}
-                  onChange={(e) => setHoursPerDay(Number(e.target.value))}
-                  required
-                />
-                <div
-                  className="flex items-center gap-2 mt-4 p-3 rounded-lg"
-                  style={{ background: 'var(--th-surface-container)' }}
-                >
-                  <span className="material-symbols-outlined" style={{ color: 'var(--th-tertiary-container)', fontSize: '18px' }}>
-                    tips_and_updates
-                  </span>
-                  <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', color: 'var(--th-on-surface-variant)' }}>
-                    {hoursPerDay >= 0.5 && hoursPerDay <= 16
-                      ? `${hoursPerDay * 7} hours per week at this pace`
-                      : 'Choose between 0.5 and 16 hours.'}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Submit */}
-            <button type="submit" className="btn-primary w-full py-3 text-base" disabled={loading}>
-              {loading ? (
-                <><span className="material-symbols-outlined animate-spin-glow" style={{ fontSize: '20px' }}>refresh</span> Weaving your roadmap...</>
-              ) : (
-                <><span className="material-symbols-outlined icon-fill" style={{ fontSize: '20px' }}>auto_awesome</span> Create roadmap</>
-              )}
-            </button>
-          </form>
-        </div>
-      </div>
+        {error && <p role="alert">{error}</p>}
+        <button className="btn-primary" disabled={loading}>{loading ? 'Building your plan…' : 'Create roadmap →'}</button>
+      </form>
+      <aside><h2>Start from a template</h2>
+        <p>Choose a plan to fill in the details. You can edit any choice.</p>
+        {BLUEPRINTS.map(b=><button key={b.id} aria-pressed={selectedBlueprint===b.id} onClick={()=>{
+          handleSelectBlueprint(b);setError('');
+          document.querySelector('.planner form')?.scrollIntoView({block:'nearest'});
+        }}><span className="material-symbols-outlined">{b.icon}</span>
+          <span>{b.goal}<small>{b.timeframe} · {b.hoursPerDay} h/day · {b.skillLevel}</small></span>
+          <span aria-hidden="true">{selectedBlueprint===b.id?'✓':'↗'}</span></button>)}
+      </aside>
     </div>
-  );
+  </main>;
 }

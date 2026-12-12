@@ -16,9 +16,9 @@ export default function SharedRoadmap() {
     return () => controller.abort();
   }, [token]);
   return <main className="roadmap-detail-shell study-tools">
-    <p>Shared roadmap · Read only</p>
+    <p>Shared learning plan · Read only</p>
     <h1>{outline?.goal ?? (outline === null ? 'This link is unavailable' : 'Loading roadmap…')}</h1>
-    {outline?.phases.map((phase, i) => <section className="card-flat p-5 mt-4" key={i}>
+    {outline?.phases.map((phase, i) => <section className="outline-phase card-flat p-5 mt-4" key={i}>
       <h2>{i + 1}. {phase.title}</h2>
       <ol>{phase.titles.map((title, j) => <li key={j}>{title}</li>)}</ol>
     </section>)}

@@ -1,3 +1,4 @@
+import { Weave } from './Brand';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axiosClient';
@@ -16,8 +17,8 @@ function NextUp({ roadmap, pinned }: { roadmap: Roadmap; pinned: boolean }) {
     return () => controller.abort();
   }, [roadmap._id]);
 
-  return <section className="next-up">
-    <span className="eyebrow">{pinned ? 'Pinned roadmap' : 'Continue learning'} · {roadmap.goal}</span>
+  return <section className="next-up"><Weave />
+    <span className="eyebrow">{pinned ? 'Pinned roadmap' : 'Up next'} · {roadmap.goal}</span>
     <h2>{task?.title || (task === undefined ? 'Finding your next milestone…' : roadmap.goal)}</h2>
     {task?.microFirstStep && <p>{task.microFirstStep}</p>}
     <Link to={'/roadmaps/' + roadmap._id}>{task ? 'Continue learning' : 'Open roadmap'} <span aria-hidden="true">→</span></Link>
@@ -55,7 +56,7 @@ function StudyLog({ stats }: { stats: ActivityStats }) {
   const today = dayNumber(new Date());
   const done = history.filter(item => dayNumber(new Date(item.completedAt)) === today).length;
   return <div className="study-tools card-flat study-log">
-    <details>
+    <details name="study-log">
       <summary>Daily target · {done}/{target} milestones {done >= target ? '✓' : ''}</summary>
       <div className="flex gap-3 flex-wrap items-end">
         <label>Milestones per day<select className="input-field" value={target} onChange={e => {
@@ -67,7 +68,7 @@ function StudyLog({ stats }: { stats: ActivityStats }) {
       </div>
       <p>Target saved in this browser. Import the file into your calendar to enable a daily alert in local time. Edit or remove the recurring event there.</p>
     </details>
-    <details>
+    <details name="study-log">
       <summary>Learning history · {stats.totalCompletedMilestones} completed</summary>
       <p>{stats.completedRoadmaps} of {stats.totalRoadmaps} roadmaps completed · Best streak of {stats.longestStreak} days</p>
       {history.length ? <ol className="study-list">{history.map((entry,i) =>
@@ -89,7 +90,7 @@ export default function StudyOverview({ focus, pinned }: { focus?: Roadmap; pinn
   }, [attempt]);
   return <div className="study-overview">
     {focus ? <NextUp key={focus._id} roadmap={focus} pinned={pinned} /> :
-      <section className="next-up"><span className="eyebrow">Learning plan</span>
+      <section className="next-up"><Weave /><span className="eyebrow">Learning plan</span>
         <h2>Choose your next goal</h2>
         <Link to="/new">Explore templates →</Link>
       </section>}

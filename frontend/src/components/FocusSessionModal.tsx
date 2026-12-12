@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { Milestone } from '../store/roadmapStore';
 
@@ -10,9 +10,9 @@ interface FocusSessionModalProps {
 }
 
 const PRESETS = [
-  { label: '15m Micro Sprint', minutes: 15 },
-  { label: '25m Pomodoro', minutes: 25 },
-  { label: '45m Deep Work', minutes: 45 },
+  { label: '15 min', minutes: 15 },
+  { label: '25 min', minutes: 25 },
+  { label: '45 min', minutes: 45 },
 ];
 
 export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
@@ -28,7 +28,7 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
   const [isCompleting, setIsCompleting] = useState(false);
   const [sessionCompleted, setSessionCompleted] = useState(false);
 
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Play harmonic Tibetan singing bowl chime via Web Audio API
   const playFocusBell = () => {
@@ -96,7 +96,8 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
         // Ignore parse error
       }
 
-      setSecondsRemaining(selectedMinutes * 60);
+      setSelectedMinutes(25);
+      setSecondsRemaining(25 * 60);
       setIsActive(false);
       setSessionCompleted(false);
       targetEndTimeRef.current = null;
@@ -106,11 +107,13 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
     };
   }, [isOpen, milestone._id]);
 
-  // Delta-based timer (prevents tab-throttling drift and maintains exact time)
+  const remaining = useEffectEvent(() => secondsRemaining);
+  const ring = useEffectEvent(playFocusBell);
+  // Keep the deadline stable while the displayed time changes.
   useEffect(() => {
     if (isActive) {
       if (!targetEndTimeRef.current) {
-        targetEndTimeRef.current = Date.now() + secondsRemaining * 1000;
+        targetEndTimeRef.current = Date.now() + remaining() * 1000;
         localStorage.setItem(
           `gw_focus_${milestone._id}`,
           JSON.stringify({
@@ -133,10 +136,10 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
           localStorage.removeItem(`gw_focus_${milestone._id}`);
           setIsActive(false);
           setSessionCompleted(true);
-          playFocusBell();
+          ring();
         }
       }, 500);
-    } else {
+    } else if (!targetEndTimeRef.current || timerRef.current) {
       if (timerRef.current) clearInterval(timerRef.current);
       targetEndTimeRef.current = null;
       localStorage.removeItem(`gw_focus_${milestone._id}`);
@@ -177,7 +180,7 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 
   const circumference = 2 * Math.PI * 68; // radius 68
-  const strokeDashoffset = circumference - (circumference * progressPercent) / 100;
+  const strokeDashoffset = circumference * progressPercent / 100;
 
   const handleComplete = async () => {
     setIsCompleting(true);
@@ -200,7 +203,7 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg p-6 sm:p-7 rounded-2xl shadow-2xl relative animate-scale-in my-auto"
+        role="dialog" aria-label="Focus session" aria-modal="true" className="focus-sheet w-full max-w-lg p-6 sm:p-7 rounded-2xl shadow-2xl relative animate-scale-in my-auto"
         style={{
           background: 'var(--th-surface-container)',
           border: '1px solid var(--th-outline-variant)',
@@ -235,7 +238,7 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
                   color: 'var(--th-muted)',
                 }}
               >
-                Single-task focus mode to eliminate friction
+                Choose a duration and start when ready.
               </p>
             </div>
           </div>
@@ -336,7 +339,7 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
                     marginBottom: '2px',
                   }}
                 >
-                  START WITH THIS MICRO ACTION
+                  FIRST STEP
                 </p>
                 <p
                   style={{
@@ -359,7 +362,7 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
             const isSelected = selectedMinutes === p.minutes;
             return (
               <button
-                key={p.minutes}
+                key={p.minutes} aria-pressed={isSelected}
                 type="button"
                 onClick={() => handleSelectPreset(p.minutes)}
                 className="py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5"
@@ -402,7 +405,7 @@ export const FocusSessionModal: React.FC<FocusSessionModalProps> = ({
                 cx="80"
                 cy="80"
                 r="68"
-                stroke="var(--th-primary-container)"
+                stroke="var(--accent)"
                 strokeWidth="6"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}

@@ -24,7 +24,7 @@ export const NotFoundPage: React.FC = () => {
               letterSpacing: '0.08em',
             }}
           >
-            404 — ROUTE UNKNOWN
+            Error 404
           </span>
         </div>
 
@@ -39,7 +39,7 @@ export const NotFoundPage: React.FC = () => {
             marginBottom: '12px',
           }}
         >
-          Lost along the trail?
+          Page not found
         </h1>
 
         <p
@@ -51,7 +51,7 @@ export const NotFoundPage: React.FC = () => {
             marginBottom: '32px',
           }}
         >
-          The page or roadmap you requested doesn&apos;t exist or may have been archived. Let&apos;s get you back on track.
+          Check the link or go back to your learning workspace.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -60,7 +60,7 @@ export const NotFoundPage: React.FC = () => {
             className="btn-primary py-2.5 px-6 text-sm flex items-center justify-center gap-2"
           >
             <span className="material-symbols-outlined text-sm">home</span>
-            Dashboard
+            Home
           </Link>
           <Link
             to="/new"

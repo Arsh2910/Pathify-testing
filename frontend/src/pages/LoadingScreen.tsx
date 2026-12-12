@@ -1,17 +1,11 @@
+import { Weave } from '../components/Brand';
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useRoadmapPolling } from '../hooks/useRoadmapPolling';
 import type { Roadmap } from '../store/roadmapStore';
 import useRoadmapStore from '../store/roadmapStore';
 
-const loadingMessages = [
-  'Analyzing your learning goal…',
-  'Structuring progressive learning phases…',
-  'Crafting personalized, bite-sized milestones…',
-  'Embedding anti-procrastination micro-actions…',
-  'Curating verified learning resources…',
-  'Finalizing your customized roadmap…',
-];
+const loadingMessages = ['Organising your study schedule', 'Planning milestones and practice tasks', 'Finding learning resources'];
 
 export default function LoadingScreen() {
   const { id } = useParams();
@@ -104,49 +98,7 @@ export default function LoadingScreen() {
         ) : (
           /* Active Loading State */
           <>
-            {/* Animated Icon */}
-            <div className="relative flex items-center justify-center mb-10">
-              {/* Ping ring */}
-              <div
-                className="absolute rounded-full animate-ping"
-                style={{
-                  width: '110px',
-                  height: '110px',
-                  background: 'color-mix(in srgb, var(--th-primary-container) 8%, transparent)',
-                  animationDuration: '2s',
-                }}
-              />
-              {/* Inner circle */}
-              <div
-                className="w-20 h-20 rounded-full flex items-center justify-center relative animate-float"
-                style={{
-                  background: 'color-mix(in srgb, var(--th-primary-container) 12%, var(--th-surface-container-lowest))',
-                  border: '2px solid color-mix(in srgb, var(--th-primary-container) 35%, transparent)',
-                }}
-              >
-                {/* Spinning arc */}
-                <svg className="animate-spin-glow absolute w-24 h-24" viewBox="0 0 96 96" fill="none">
-                  <circle
-                    cx="48"
-                    cy="48"
-                    r="44"
-                    stroke="var(--th-primary-container)"
-                    strokeWidth="2.5"
-                    strokeDasharray="40 240"
-                    strokeLinecap="round"
-                    opacity="0.7"
-                  />
-                </svg>
-                <span
-                  className="material-symbols-outlined icon-fill"
-                  style={{ color: 'var(--th-primary-container)', fontSize: '36px', zIndex: 1 }}
-                >
-                  hub
-                </span>
-              </div>
-            </div>
-
-            {/* Title & Subtitle */}
+            <div className="generating-art"><Weave /></div>
             <h1
               style={{
                 fontFamily: 'Manrope, sans-serif',
@@ -169,24 +121,10 @@ export default function LoadingScreen() {
                 marginBottom: '28px',
               }}
             >
-              Our AI is tailoring an actionable path with anti-procrastination baby steps.
+              We’re breaking your goal into milestones that fit your schedule.
             </p>
 
-            {/* Pulse dots */}
-            <div className="flex items-center justify-center gap-2 mb-10">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="w-1.5 h-1.5 rounded-full"
-                  style={{
-                    background: 'var(--th-primary-container)',
-                    animation: `dot-pulse 1.4s ease-in-out ${i * 0.15}s infinite`,
-                  }}
-                />
-              ))}
-            </div>
 
-            {/* Steps list */}
             <div className="card-flat w-full" style={{ padding: '1.5rem' }}>
               <div className="flex flex-col gap-4">
                 {loadingMessages.map((msg, i) => (

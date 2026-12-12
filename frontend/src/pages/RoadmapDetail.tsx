@@ -158,7 +158,7 @@ export default function RoadmapDetail() {
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-3">
-              <span className={`pill-${currentRoadmap.status}`}>{currentRoadmap.status}</span>
+              <span className={`pill-base pill-${currentRoadmap.status}`}>{currentRoadmap.status}</span>
               {currentRoadmap.targetTimeframe && (
                 <span style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', color: 'var(--th-secondary)', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>schedule</span>
@@ -172,7 +172,9 @@ export default function RoadmapDetail() {
           </div>
 
           {!isGenerating && (
-            <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+            <div className="road-actions">
+              <button className="btn-ghost" popoverTarget="road-options">Roadmap options <span aria-hidden="true">↓</span></button>
+              <div id="road-options" popover="auto" onClick={e => { if ((e.target as Element).closest('button')) e.currentTarget.hidePopover(); }}>
               {/* Export Markdown */}
               <button
                 onClick={handleExportMarkdown}
@@ -200,7 +202,7 @@ export default function RoadmapDetail() {
                 title="Add Milestones to Google Calendar or Apple Calendar (.ics)"
               >
                 <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>calendar_month</span>
-                Sync Calendar
+                Download calendar
               </button>
 
               {currentRoadmap.status === 'active' && (
@@ -222,11 +224,12 @@ export default function RoadmapDetail() {
                 <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>delete</span>
                 Delete
               </button>
+              </div>
             </div>
           )}
         </div>
       </header>
-      {!isGenerating && <RoadmapTools key={id} map={currentRoadmap} phases={phases} />}
+
 
       {/* Generating banner */}
       {isGenerating && (
@@ -289,6 +292,7 @@ export default function RoadmapDetail() {
           )}
 
           {/* Quick References Resource Hub */}
+          {!isGenerating && <RoadmapTools key={id} map={currentRoadmap} phases={phases} />}
           <ResourceDrawer roadmapId={currentRoadmap._id} phases={phases} />
         </aside>
 

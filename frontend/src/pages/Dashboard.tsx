@@ -101,13 +101,14 @@ export default function Dashboard() {
   return (
     <main className="page-bg min-h-screen dashboard-shell">
       <header className="study-heading">
-        <h1>My learning</h1>
-        <Link to="/meadow" className="btn-primary">＋ New roadmap</Link>
+        <div><span className="kicker">{new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</span>
+          <h1>{user?.name ? 'Welcome back, ' + user.name.split(' ')[0] : 'My learning'}</h1></div>
+        <Link to="/new" className="btn-primary">＋ New roadmap</Link>
       </header>
       {!loading && !error && roadmaps.length > 0 &&
         <StudyOverview key={user?._id + ':' + roadmaps.length} focus={focus} pinned={!!focus && focus._id === pin} />}
-      <section className="dashboard-toolbar flex flex-wrap items-center justify-between gap-3">
-        <h2>Roadmaps</h2>
+      {roadmaps.length > 0 && <><section className="dashboard-toolbar flex flex-wrap items-center justify-between gap-3">
+        <h2>Your roadmaps</h2>
         <div className="relative flex-1 max-w-md">
           <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style={{ fontSize: '20px' }}>
             search
@@ -132,7 +133,7 @@ export default function Dashboard() {
       </section>
 
       {/* Status Filter Tabs & Sorter */}
-      <section className="mb-4 flex flex-wrap items-center justify-between gap-4">
+      <section className="filters mb-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {(['all', 'active', 'completed', 'abandoned', ...(counts.generating ? ['generating' as const] : [])] as const).map((st) => (
             <button
@@ -179,6 +180,7 @@ export default function Dashboard() {
         </div>
       </section>
 
+      </>}
       {/* Roadmaps Grid */}
       <section>
         {loading && (
@@ -206,7 +208,7 @@ export default function Dashboard() {
               {searchQuery || statusFilter !== 'all' ? 'No matching roadmaps found' : 'No roadmaps yet'}
             </p>
             <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '14px', color: 'var(--th-muted)', marginBottom: '24px' }}>
-              {searchQuery || statusFilter !== 'all' ? 'Try adjusting your search query or status filter.' : 'Start your first learning trail today.'}
+              {searchQuery || statusFilter !== 'all' ? 'Try adjusting your search query or status filter.' : 'Choose a template or start with your own goal.'}
             </p>
             {searchQuery || statusFilter !== 'all' ? (
               <button

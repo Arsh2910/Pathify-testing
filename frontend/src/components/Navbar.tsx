@@ -1,5 +1,6 @@
+import { Brand } from './Brand';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 import { useTheme } from '../hooks/useTheme';
 import axiosClient from '../api/axiosClient';
@@ -9,6 +10,7 @@ import { toast } from '../store/toastStore';
 export default function Navbar() {
   const { user, isAuthenticated, logout, deleteAccount } = useAuthStore();
   const navigate = useNavigate();
+  const location = useLocation();
   const { isDark, toggle } = useTheme();
 
   // Settings modal state
@@ -74,26 +76,7 @@ export default function Navbar() {
       <nav className="glass-nav fixed top-0 left-0 right-0 z-50 h-16">
         <div className="max-w-[1280px] mx-auto flex justify-between items-center px-4 md:px-12 h-full">
 
-          {/* Brand */}
-          <Link to="/" className="flex items-center gap-2">
-            <span
-              className="material-symbols-outlined icon-fill"
-              style={{ color: 'var(--th-primary-container)', fontSize: '26px' }}
-            >
-              hub
-            </span>
-            <span
-              style={{
-                fontFamily: 'Manrope, sans-serif',
-                fontWeight: 700,
-                fontSize: '21px',
-                color: 'var(--th-primary)',
-                letterSpacing: '-0.02em',
-              }}
-            >
-              GoalWeave
-            </span>
-          </Link>
+          <Brand />
 
           {/* Right-side controls */}
           <div className="flex items-center gap-3">
@@ -111,7 +94,7 @@ export default function Navbar() {
               >
                 <span className="material-symbols-outlined" style={{ fontSize: '15px' }}>search</span>
                 <span className="opacity-80">Search</span>
-                <kbd className="px-1 py-0.2 rounded text-[10px] font-mono opacity-50 bg-black/10 dark:bg-white/10">⌘K</kbd>
+                <kbd className="px-1 py-0.2 rounded text-[10px] font-mono opacity-50 bg-black/10 dark:bg-white/10">{navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K'}</kbd>
               </button>
             )}
 
@@ -164,12 +147,12 @@ export default function Navbar() {
                   </span>
                 </button>
                 <button onClick={handleLogout} className="btn-ghost py-1.5 px-3 text-xs cursor-pointer">
-                  Logout
+                  Sign out
                 </button>
               </div>
             ) : (
-              <Link to="/login" className="btn-primary py-2 px-4 text-sm">
-                Login
+              location.pathname.startsWith("/shared/") && <Link to="/login" className="btn-primary py-2 px-4 text-sm">
+                Sign in
               </Link>
             )}
           </div>

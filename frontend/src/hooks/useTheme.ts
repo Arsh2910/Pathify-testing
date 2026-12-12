@@ -1,27 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
-const STORAGE_KEY = 'goalweave_theme';
-
+const key = 'goalweave_theme';
+const snapshot = () => (localStorage.getItem(key) || localStorage.getItem('trailhead_theme')) === 'dark';
+function subscribe(refresh: () => void) {
+  window.addEventListener('storage', refresh);
+  window.addEventListener('gw-theme', refresh);
+  return () => {
+    window.removeEventListener('storage', refresh);
+    window.removeEventListener('gw-theme', refresh);
+  };
+}
 export function useTheme() {
-  const [isDark, setIsDark] = useState(() => {
-    // Default to light (matching Stitch's class="light" default)
-    const stored =
-      localStorage.getItem(STORAGE_KEY) ||
-      localStorage.getItem('trailhead_theme');
-    return stored === 'dark';
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light');
-  }, [isDark]);
-
-  const toggle = () => setIsDark((prev) => !prev);
-
+  const isDark = useSyncExternalStore(subscribe, snapshot);
+  useEffect(() => { document.documentElement.classList.toggle('dark', isDark); }, [isDark]);
+  function toggle() {
+    localStorage.setItem(key, isDark ? 'light' : 'dark');
+    window.dispatchEvent(new Event('gw-theme'));
+  }
   return { isDark, toggle };
 }

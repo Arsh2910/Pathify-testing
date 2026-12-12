@@ -31,17 +31,17 @@ export const CommandPalette: React.FC = () => {
     if (isOpen) {
       setSearch('');
       setSelectedIndex(0);
-      if (roadmaps.length === 0) fetchRoadmaps();
-      setTimeout(() => inputRef.current?.focus(), 50);
+      void fetchRoadmaps();
+      inputRef.current?.focus();
     }
-  }, [isOpen]);
+  }, [isOpen, fetchRoadmaps]);
 
   // Standard commands
   const staticActions = [
     {
       id: 'action-new',
-      title: 'Create New Learning Trail',
-      subtitle: 'Generate a tailored roadmap with AI',
+      title: 'New roadmap',
+      subtitle: 'Start with a goal or template',
       icon: 'add_circle',
       category: 'Actions',
       onSelect: () => navigate('/new'),
@@ -52,12 +52,12 @@ export const CommandPalette: React.FC = () => {
       subtitle: 'View all active & completed roadmaps',
       icon: 'dashboard',
       category: 'Navigation',
-      onSelect: () => navigate('/dashboard'),
+      onSelect: () => navigate('/'),
     },
     {
       id: 'action-theme',
       title: `Switch to ${isDark ? 'Light' : 'Dark'} Theme`,
-      subtitle: isDark ? 'Luminous Forest' : 'Electric Emerald',
+      subtitle: 'Change workspace appearance',
       icon: isDark ? 'light_mode' : 'dark_mode',
       category: 'Preferences',
       onSelect: () => toggleTheme(),
@@ -71,7 +71,7 @@ export const CommandPalette: React.FC = () => {
     subtitle: `${r.skillLevel} · ${r.targetTimeframe} · ${r.status}`,
     icon: 'route',
     category: 'My Roadmaps',
-    onSelect: () => navigate(`/roadmap/${r._id}`),
+    onSelect: () => navigate(`/roadmaps/${r._id}${r.status === 'generating' ? '/loading' : ''}`),
   }));
 
   const allItems = [...staticActions, ...roadmapItems];

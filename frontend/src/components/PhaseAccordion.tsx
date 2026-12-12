@@ -60,7 +60,8 @@ export default function PhaseAccordion({ phase, roadmapId, phaseIndex }: { phase
       }}
     >
       {/* Header */}
-      <button
+      <div role="button" tabIndex={0} onKeyDown={e=>{if(e.target===e.currentTarget && (e.key==="Enter" || e.key===" ")){e.preventDefault();setIsOpen(!isOpen)}}}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between p-5 text-left group transition-colors duration-200 cursor-pointer"
         style={{ background: 'transparent' }}
@@ -111,7 +112,7 @@ export default function PhaseAccordion({ phase, roadmapId, phaseIndex }: { phase
               setShowConfirmRegen(true);
             }}
             disabled={regenerating}
-            className="hidden sm:inline-flex items-center gap-1.5 py-1 px-3 rounded-lg text-xs transition-opacity duration-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 py-1 px-3 rounded-lg text-xs transition-opacity duration-200 cursor-pointer"
             style={{
               background: 'color-mix(in srgb, var(--th-secondary) 10%, transparent)',
               color: 'var(--th-secondary)',
@@ -130,7 +131,7 @@ export default function PhaseAccordion({ phase, roadmapId, phaseIndex }: { phase
             expand_more
           </span>
         </div>
-      </button>
+      </div>
 
       {/* Body */}
       {isOpen && (

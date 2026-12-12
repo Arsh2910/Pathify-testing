@@ -35,14 +35,7 @@ export default function NextTaskCard({ milestone, onComplete }: { milestone: Mil
           </h3>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setFocusModalOpen(true)}
-          className="btn-ghost py-1 px-2.5 text-xs flex items-center gap-1.5"
-        >
-          <span className="material-symbols-outlined" style={{ fontSize: '14px', color: 'var(--th-primary-container)' }}>timer</span>
-          <span>Focus</span>
-        </button>
+
       </div>
 
       <h4 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 600, fontSize: '17px', color: 'var(--th-on-surface)', marginBottom: '14px', lineHeight: '25px' }}>
@@ -61,7 +54,7 @@ export default function NextTaskCard({ milestone, onComplete }: { milestone: Mil
         <div className="micro-step-box flex gap-3 mb-3">
           <span className="material-symbols-outlined" style={{ color: 'var(--th-micro-step-color)', fontSize: '17px', flexShrink: 0 }}>bolt</span>
           <div>
-            <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '10px', fontWeight: 700, color: 'var(--th-micro-step-color)', letterSpacing: '0.09em', marginBottom: '3px' }}>MICRO STEP</p>
+            <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '10px', fontWeight: 700, color: 'var(--th-micro-step-color)', letterSpacing: '0.09em', marginBottom: '3px' }}>FIRST STEP</p>
             <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '13px', color: 'var(--th-on-surface-variant)', lineHeight: '19px' }}>{milestone.microFirstStep}</p>
           </div>
         </div>
@@ -84,13 +77,13 @@ export default function NextTaskCard({ milestone, onComplete }: { milestone: Mil
           className="btn-ghost flex-1 justify-center py-2.5"
         >
           <span className="material-symbols-outlined" style={{ fontSize: '17px', color: 'var(--th-primary-container)' }}>timer</span>
-          Focus Mode
+          Focus
         </button>
 
         {onComplete && (
           <button onClick={() => onComplete(milestone._id)} className="btn-primary flex-1 justify-center">
             <span className="material-symbols-outlined icon-fill" style={{ fontSize: '18px' }}>check_circle</span>
-            Mark Complete
+            Complete
           </button>
         )}
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
-import Meadow from './pages/Meadow';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
+import Landing from './pages/Landing';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import ToastContainer from './components/ToastContainer';
@@ -13,6 +13,12 @@ import LoadingScreen from './pages/LoadingScreen';
 import RoadmapDetail from './pages/RoadmapDetail';
 import NotFoundPage from './pages/NotFoundPage';
 import useAuthStore from './store/authStore';
+
+function PageStart() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0,0); }, [pathname]);
+  return null;
+}
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { isAuthenticated } = useAuthStore();
@@ -32,11 +38,12 @@ export default function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
+        <PageStart />
         <ToastContainer />
         <Routes>
-          <Route path="/meadow" element={<Meadow />} />
-          {!isAuthenticated && <Route path="/" element={<Meadow />} />}
-          <Route element={<><Navbar /><CommandPalette /><Outlet /></>}>
+          <Route path="/meadow" element={<Landing />} />
+          {!isAuthenticated && <Route path="/" element={<Landing />} />}
+          <Route element={<><Navbar />{isAuthenticated && <CommandPalette />}<Outlet /></>}>
           <Route path="/shared/:token" element={<SharedRoadmap />} />
           {/* Public Auth */}
           <Route path="/login" element={<AuthPage initialTab="login" />} />

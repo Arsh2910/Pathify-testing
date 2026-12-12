@@ -19,6 +19,7 @@ export const MilestoneQuizModal: React.FC<MilestoneQuizModalProps> = ({
 }) => {
   const { getMilestoneQuiz, completeMilestone } = useRoadmapStore();
   const [questions, setQuestions] = useState<QuizQuestion[] | null>(null);
+  const [attempt, retry] = useState(0);
   const [loading, setLoading] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -26,13 +27,21 @@ export const MilestoneQuizModal: React.FC<MilestoneQuizModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
+      let cancelled = false;
+      setQuestions(null);
       setSubmitted(false);
       setSelectedAnswers({});
       setLoading(true);
       getMilestoneQuiz(milestone._id)
-        .then((data) => setQuestions(data))
-        .catch(() => toast.error('Could not load quiz questions. Please try again.'))
-        .finally(() => setLoading(false));
+        .then((data) => { if (!cancelled && data.length) setQuestions(data); })
+        .catch(() => { if (!cancelled) setQuestions(null); })
+        .finally(() => { if (!cancelled) setLoading(false); });
+      return () => { cancelled = true; };
+    }
+  }, [isOpen, milestone._id, getMilestoneQuiz, attempt]);
+
+  useEffect(() => {
+    if (isOpen) {
 
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === 'Escape') onClose();
@@ -40,7 +49,7 @@ export const MilestoneQuizModal: React.FC<MilestoneQuizModalProps> = ({
       window.addEventListener('keydown', handleKeyDown);
       return () => window.removeEventListener('keydown', handleKeyDown);
     }
-  }, [isOpen, milestone._id, onClose]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -94,7 +103,7 @@ export const MilestoneQuizModal: React.FC<MilestoneQuizModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-7 rounded-2xl shadow-2xl relative animate-scale-in my-auto border"
+        role="dialog" aria-modal="true" aria-label="Milestone quiz" className="quiz-sheet w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-7 rounded-2xl shadow-2xl relative animate-scale-in my-auto border"
         style={{
           background: 'var(--th-surface-container)',
           borderColor: 'var(--th-outline-variant)',
@@ -129,7 +138,7 @@ export const MilestoneQuizModal: React.FC<MilestoneQuizModalProps> = ({
                   color: 'var(--th-muted)',
                 }}
               >
-                Active recall quiz to test and solidify your mastery
+                Choose one answer for each question.
               </p>
             </div>
           </div>
@@ -176,12 +185,15 @@ export const MilestoneQuizModal: React.FC<MilestoneQuizModalProps> = ({
               className="text-xs font-medium opacity-70"
               style={{ fontFamily: 'Hanken Grotesk, sans-serif' }}
             >
-              Generating 3 tailored comprehension questions...
+              Preparing your questions…
             </p>
           </div>
         )}
 
-        {/* Questions list */}
+        {!loading && !questions && <div role="alert" className="py-6 text-center">
+          <p className="mb-4">We couldn’t load the quiz.</p>
+          <button className="btn-primary" onClick={() => retry(attempt + 1)}>Try again</button>
+        </div>}
         {!loading && questions && (
           <div className="mt-5 space-y-6">
             {questions.map((q, qIdx) => {
@@ -293,7 +305,7 @@ export const MilestoneQuizModal: React.FC<MilestoneQuizModalProps> = ({
                     {passed ? '🎉 Great Job! Concept Mastered!' : 'Needs a bit more review!'}
                   </h4>
                   <p className="text-xs opacity-70 mt-0.5" style={{ fontFamily: 'Hanken Grotesk, sans-serif' }}>
-                    You scored {score} / 3 questions correctly.
+                    You answered {score} of {questions.length} correctly.
                   </p>
                 </div>
 

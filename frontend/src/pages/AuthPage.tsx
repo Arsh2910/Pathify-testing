@@ -1,3 +1,4 @@
+import { Weave } from '../components/Brand';
 import { useState, useEffect, type FormEvent } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useGoogleLogin } from "@react-oauth/google";
@@ -321,15 +322,10 @@ export default function AuthPage({ initialTab = "login" }: AuthPageProps) {
       <div className="auth-layout animate-fade-in">
         {/* Logo */}
         <div className="auth-intro">
-          <span className="eyebrow">GoalWeave / Learning workspace</span>
-          <h1>{tab === 'forgot' || tab === 'reset' ? 'Recover your account' : 'Know what to learn next.'}</h1>
-          <p>Set a goal and a daily time budget. Follow your roadmap one milestone at a time.</p>
-          <svg viewBox="0 0 440 175" aria-hidden="true">
-            <path d="M4 150 C100 150 64 82 152 82 S248 154 308 76 S386 18 436 18" stroke="#aaaaff" strokeWidth="3" fill="none" strokeDasharray="7 6"/>
-            {[ [40,144], [152,82], [270,105], [390,17] ].map(([x,y],i) =>
-              <g key={x} transform={'translate('+x+' '+y+')'}><circle r="15" fill={i<2?'#c0f7e0':'#373b82'} stroke="#e4e6ff" strokeWidth="2"/>
-                {i<2 ? <path d="M-6 0l4 4 8-9" fill="none" stroke="#183f40" strokeWidth="3"/> : <circle r="4" fill="white"/>}</g>)}
-          </svg>
+          <span className="kicker">{state?.meadow ? 'Your learning goal' : 'GoalWeave'}</span>
+          <h1>{state?.meadow?.goal || (tab === 'forgot' || tab === 'reset' ? 'Recover your account' : tab === 'login' ? 'Pick up where you left off.' : 'Start with one small step.')}</h1>
+          <p>{state?.meadow ? 'Sign in or create an account to review your plan.' : 'Your roadmaps, study sessions and progress in one place.'}</p>
+          <Weave />
         </div>
 
         {/* Card */}

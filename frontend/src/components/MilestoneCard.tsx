@@ -174,7 +174,7 @@ export default function MilestoneCard({ milestone, isFirst }: { milestone: Miles
           <div className="flex items-start gap-3 flex-1">
             <input
               type="checkbox"
-              className="milestone-checkbox mt-0.5"
+              aria-label={"Completed: " + milestone.title} className="milestone-checkbox mt-0.5"
               checked={milestone.isCompleted}
               onChange={handleToggle}
               onClick={(e) => e.stopPropagation()}
@@ -215,7 +215,7 @@ export default function MilestoneCard({ milestone, isFirst }: { milestone: Miles
             </div>
           </div>
           
-          <div className="flex items-center gap-1 flex-shrink-0">
+          <button aria-label={"Details for " + milestone.title} aria-expanded={showDetails} className="flex items-center gap-1 flex-shrink-0">
             <span
               className="material-symbols-outlined transition-transform duration-200"
               style={{
@@ -227,7 +227,7 @@ export default function MilestoneCard({ milestone, isFirst }: { milestone: Miles
             >
               expand_more
             </span>
-          </div>
+          </button>
         </div>
 
         {/* Expanded Details */}

@@ -52,9 +52,9 @@ export default function RoadmapTools({ map, phases }: { map: Roadmap; phases: Ph
     } catch { setFailed(true); }
     finally { setBusy(false); }
   }
-  return <section className="study-tools card-flat mb-5">
+  return <section className="study-tools card-flat">
     {map.status === 'active' && plan && plan.schedule.length > 0 &&
-      <details key={String(plan.missed > 0)} open={plan.missed > 0}>
+      <details key={String(plan.missed > 0)}>
         <summary>{plan.missed ? 'Catch-up plan · ' + plan.missed + ' overdue' : 'Study schedule'} · {plan.schedule.length} left</summary>
         <p>{plan.expired ? 'Your original deadline passed. Resume with one milestone per day.' :
           plan.missed ? 'Remaining milestones have been redistributed through ' + plan.deadline.toLocaleDateString() + '.' :

@@ -8,7 +8,7 @@ export const ToastContainer: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-5 right-5 z-[999999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+      className="fixed bottom-5 right-0 sm:right-5 z-[999999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
       aria-live="polite"
     >
       {toasts.map((toast) => (
@@ -51,7 +51,7 @@ const ToastCard: React.FC<{ toast: ToastItem; onDismiss: () => void }> = ({
 
   return (
     <div
-      className="pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl shadow-2xl backdrop-blur-md transition-all animate-fade-in border"
+      className="notice pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl shadow-2xl backdrop-blur-md transition-all animate-fade-in border"
       style={{
         background: config.bg,
         borderColor: config.border,

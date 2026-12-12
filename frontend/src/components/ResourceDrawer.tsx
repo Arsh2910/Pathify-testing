@@ -68,8 +68,8 @@ export const ResourceDrawer: React.FC<ResourceDrawerProps> = ({ roadmapId, phase
       className="card-flat overflow-hidden transition-all"
       style={{ padding: '1.25rem' }}
     >
-      <div
-        className="flex items-center justify-between cursor-pointer select-none"
+      <button aria-expanded={isExpanded}
+        className="w-full flex items-center justify-between cursor-pointer select-none"
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export const ResourceDrawer: React.FC<ResourceDrawerProps> = ({ roadmapId, phase
               color: 'var(--th-on-surface)',
             }}
           >
-            Resource Hub & References
+            Resources
           </h3>
           <span
             className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold"
@@ -110,7 +110,7 @@ export const ResourceDrawer: React.FC<ResourceDrawerProps> = ({ roadmapId, phase
         >
           expand_more
         </span>
-      </div>
+      </button>
 
       {isExpanded && (
         <div className="mt-4 pt-3 border-t border-[var(--th-outline-variant)] space-y-3 animate-fade-in">
