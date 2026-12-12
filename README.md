@@ -64,7 +64,7 @@ goalweave/
 │       └── utils/                 # AppError, password validation, helpers
 └── frontend/
     └── src/
-        ├── pages/                 # IntakeForm, Dashboard, RoadmapDetail, Login, Register, SharedRoadmap
+        ├── pages/                 # Meadow, IntakeForm, Dashboard, RoadmapDetail, Login, Register, SharedRoadmap
         ├── components/            # Navbar, PhaseAccordion, MilestoneCard, NextTaskCard, FocusSessionModal, CommandPalette, MilestoneQuizModal, ResourceDrawer, RoadmapTools, StudyOverview
         ├── store/                 # Zustand store
         ├── utils/                 # calendar export, confetti helpers, password validation, plan helpers
