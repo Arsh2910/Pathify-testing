@@ -37,7 +37,7 @@ Built as a final year major project.
 - React Router
 - Axios (with JWT interceptor + automatic 401 handling)
 - Tailwind CSS
-- lucide-react icons
+- Material Symbols & Fontsource typography
 - Google OAuth (`@react-oauth/google`)
 
 **Hosting**
@@ -64,8 +64,8 @@ goalweave/
 │       └── utils/                 # AppError, password validation, helpers
 └── frontend/
     └── src/
-        ├── pages/                 # Meadow, IntakeForm, Dashboard, RoadmapDetail, Login, Register, SharedRoadmap
-        ├── components/            # Navbar, PhaseAccordion, MilestoneCard, NextTaskCard, FocusSessionModal, CommandPalette, MilestoneQuizModal, ResourceDrawer, RoadmapTools, StudyOverview
+        ├── pages/                 # Landing, IntakeForm, Dashboard, RoadmapDetail, AuthPage, SharedRoadmap, NotFoundPage
+        ├── components/            # Brand, Navbar, PhaseAccordion, MilestoneCard, NextTaskCard, FocusSessionModal, CommandPalette, MilestoneQuizModal, ResourceDrawer, RoadmapTools, StudyOverview
         ├── store/                 # Zustand store
         ├── utils/                 # calendar export, confetti helpers, password validation, plan helpers
         └── api/                   # apiClient (axios instance)
