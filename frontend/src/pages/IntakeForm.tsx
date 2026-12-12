@@ -125,51 +125,28 @@ export default function IntakeForm() {
       <div className="intake-shell animate-fade-in">
 
         {/* Header */}
-        <div className="intake-header text-center">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4"
-            style={{
-              background: 'color-mix(in srgb, var(--th-primary-container) 12%, transparent)',
-              border: '1px solid color-mix(in srgb, var(--th-primary-container) 25%, transparent)',
-            }}
-          >
-            <span className="material-symbols-outlined icon-fill" style={{ color: 'var(--th-primary-container)', fontSize: '18px' }}>
-              hub
-            </span>
-            <span style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', fontWeight: 700, color: 'var(--th-primary-container)', letterSpacing: '0.1em' }}>
-              NEW LEARNING ROADMAP
-            </span>
-          </div>
-
-          <h1 style={{
-            fontFamily: 'Manrope, sans-serif', fontWeight: 700,
-            fontSize: 'clamp(26px, 5vw, 36px)', color: 'var(--th-on-surface)',
-            letterSpacing: '-0.02em', lineHeight: 1.2, marginBottom: '10px',
-          }}>
-            What do you want to learn?
-          </h1>
-          <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '15px', color: 'var(--th-on-surface-variant)', lineHeight: '22px' }}>
-            Break the cycle of procrastination with a personalized, AI-crafted learning path.
-          </p>
+        <div className="intake-header">
+          <h1>New roadmap</h1>
+          <p>Start with a template or enter your own learning goal.</p>
         </div>
 
         {/* Curated Trail Blueprints */}
         <div className="intake-blueprints">
           <div className="flex items-center justify-between mb-3 px-1">
             <span style={{ fontFamily: 'Hanken Grotesk', fontSize: '11px', fontWeight: 700, color: 'var(--th-primary-container)', letterSpacing: '0.08em' }}>
-              POPULAR TRAIL BLUEPRINTS
+              TEMPLATES
             </span>
-            <span className="text-[11px] opacity-60">1-click auto-config</span>
+            <span className="text-[11px] opacity-60">Select to fill the form</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {BLUEPRINTS.map((b) => {
               const isSelected = selectedBlueprint === b.id;
               return (
-                <div
+                <button type="button" aria-pressed={isSelected}
                   key={b.id}
                   onClick={() => handleSelectBlueprint(b)}
-                  className="p-2.5 rounded-xl border cursor-pointer transition hover:scale-[1.01]"
+                  className="text-left p-2.5 rounded-xl border cursor-pointer transition hover:scale-[1.01]"
                   style={{
                     background: isSelected
                       ? 'color-mix(in srgb, var(--th-primary-container) 12%, var(--th-surface-container-low))'
@@ -209,7 +186,7 @@ export default function IntakeForm() {
                   <p className="text-[10px] opacity-60 mt-0.5">
                     {b.timeframe} · {b.hoursPerDay}h/day · {b.skillLevel}
                   </p>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -237,7 +214,7 @@ export default function IntakeForm() {
               <input
                 type="text"
                 className="input-field"
-                placeholder="e.g., Learn conversational Spanish, Master React, Build ML models"
+                  placeholder="e.g., Learn conversational Spanish"
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
                 required minLength={3} maxLength={100}
@@ -338,8 +315,8 @@ export default function IntakeForm() {
                   HOURS PER DAY
                 </label>
                 <input
-                  type="number" className="input-field"
-                  min="0.5" max="24" step="0.5"
+                  type="number" aria-label="Hours per day" className="input-field"
+                  min="0.5" max="16" step="0.5"
                   value={hoursPerDay}
                   onChange={(e) => setHoursPerDay(Number(e.target.value))}
                   required
@@ -352,7 +329,9 @@ export default function IntakeForm() {
                     tips_and_updates
                   </span>
                   <p style={{ fontFamily: 'Hanken Grotesk', fontSize: '12px', color: 'var(--th-on-surface-variant)' }}>
-                    Even 30 min/day builds lasting habits.
+                    {hoursPerDay >= 0.5 && hoursPerDay <= 16
+                      ? `${hoursPerDay * 7} hours per week at this pace`
+                      : 'Choose between 0.5 and 16 hours.'}
                   </p>
                 </div>
               </div>
@@ -363,7 +342,7 @@ export default function IntakeForm() {
               {loading ? (
                 <><span className="material-symbols-outlined animate-spin-glow" style={{ fontSize: '20px' }}>refresh</span> Weaving your roadmap...</>
               ) : (
-                <><span className="material-symbols-outlined icon-fill" style={{ fontSize: '20px' }}>auto_awesome</span> Weave My Learning Roadmap</>
+                <><span className="material-symbols-outlined icon-fill" style={{ fontSize: '20px' }}>auto_awesome</span> Create roadmap</>
               )}
             </button>
           </form>

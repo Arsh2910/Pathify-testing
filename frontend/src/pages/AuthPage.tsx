@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from "react";
-import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGoogleLogin } from "@react-oauth/google";
 import useAuthStore from "../store/authStore";
 import { fireConfetti } from "../utils/confetti";
@@ -319,41 +319,15 @@ export default function AuthPage({ initialTab = "login" }: AuthPageProps) {
       <div className="auth-layout animate-fade-in">
         {/* Logo */}
         <div className="auth-intro">
-          <Link to="/" className="inline-flex items-center gap-2 mb-3">
-            <span
-              className="material-symbols-outlined icon-fill"
-              style={{ color: "var(--th-primary-container)", fontSize: "32px" }}
-            >
-              hub
-            </span>
-            <span
-              style={{
-                fontFamily: "Manrope, sans-serif",
-                fontWeight: 700,
-                fontSize: "28px",
-                color: "var(--th-primary)",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              GoalWeave
-            </span>
-          </Link>
-          <p
-            style={{
-              fontFamily: "Hanken Grotesk",
-              fontSize: "15px",
-              color: "var(--th-on-surface-variant)",
-            }}
-          >
-            {tab === "forgot" || tab === "reset"
-              ? "Account Recovery & Security"
-              : "Weave your path to mastery. One milestone at a time."}
-          </p>
-          <div className="auth-feature-list">
-            <div className="auth-feature"><span className="material-symbols-outlined icon-fill">route</span>Personalized learning paths</div>
-            <div className="auth-feature"><span className="material-symbols-outlined icon-fill">task_alt</span>Clear milestone guidance</div>
-            <div className="auth-feature"><span className="material-symbols-outlined icon-fill">insights</span>Visible progress tracking</div>
-          </div>
+          <span className="eyebrow">GoalWeave / Learning workspace</span>
+          <h1>{tab === 'forgot' || tab === 'reset' ? 'Recover your account' : 'Know what to learn next.'}</h1>
+          <p>Set a goal and a daily time budget. Follow your roadmap one milestone at a time.</p>
+          <svg viewBox="0 0 440 175" aria-hidden="true">
+            <path d="M4 150 C100 150 64 82 152 82 S248 154 308 76 S386 18 436 18" stroke="#aaaaff" strokeWidth="3" fill="none" strokeDasharray="7 6"/>
+            {[ [40,144], [152,82], [270,105], [390,17] ].map(([x,y],i) =>
+              <g key={x} transform={'translate('+x+' '+y+')'}><circle r="15" fill={i<2?'#c0f7e0':'#373b82'} stroke="#e4e6ff" strokeWidth="2"/>
+                {i<2 ? <path d="M-6 0l4 4 8-9" fill="none" stroke="#183f40" strokeWidth="3"/> : <circle r="4" fill="white"/>}</g>)}
+          </svg>
         </div>
 
         {/* Card */}

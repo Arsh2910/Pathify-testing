@@ -29,6 +29,8 @@ export interface Phase {
 }
 
 export interface Roadmap {
+  createdAt?: string;
+  updatedAt?: string;
   _id: string;
   goal: string;
   targetTimeframe: string;
@@ -69,6 +71,7 @@ export interface QuizQuestion {
 }
 
 export interface ActivityStats {
+  history?: { title: string; completedAt: string }[];
   currentStreak: number;
   longestStreak: number;
   totalCompletedMilestones: number;

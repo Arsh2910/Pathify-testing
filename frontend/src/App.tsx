@@ -6,6 +6,7 @@ import ToastContainer from './components/ToastContainer';
 import ErrorBoundary from './components/ErrorBoundary';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
+import SharedRoadmap from './pages/SharedRoadmap';
 import IntakeForm from './pages/IntakeForm';
 import LoadingScreen from './pages/LoadingScreen';
 import RoadmapDetail from './pages/RoadmapDetail';
@@ -34,6 +35,7 @@ export default function App() {
         <CommandPalette />
         <ToastContainer />
         <Routes>
+          <Route path="/shared/:token" element={<SharedRoadmap />} />
           {/* Public Auth */}
           <Route path="/login" element={<AuthPage initialTab="login" />} />
           <Route path="/register" element={<AuthPage initialTab="register" />} />

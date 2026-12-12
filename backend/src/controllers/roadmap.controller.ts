@@ -218,12 +218,17 @@ export async function getNextTask(
       .select("_id order");
     const phaseIds = phases.map((p) => p._id);
 
-    const nextMilestone = await Milestone.findOne({
+    const pending = await Milestone.find({
       phase: { $in: phaseIds },
       isCompleted: false,
     })
-      .sort("order")
-      .populate("phase", "title order");
+      .sort("order").select("phase");
+    const byPhase = new Map<string, typeof pending[number]>();
+    for (const item of pending) {
+      if (!byPhase.has(String(item.phase))) byPhase.set(String(item.phase), item);
+    }
+    const first = phaseIds.map(id => byPhase.get(String(id))).find(Boolean);
+    const nextMilestone = first && await Milestone.findById(first._id).populate("phase", "title order");
 
     if (!nextMilestone) {
       return res.status(200).json({
@@ -307,7 +312,7 @@ export async function getActivityStats(
     const completedMilestones = await Milestone.find({
       phase: { $in: phaseIds },
       isCompleted: true,
-    }).select("title completedAt updatedAt createdAt");
+    }).select("title completedAt updatedAt createdAt").sort("-completedAt");
 
     const activityMap: Record<string, number> = {};
     for (const m of completedMilestones) {
@@ -337,6 +342,9 @@ export async function getActivityStats(
         completedRoadmaps,
         activeRoadmaps,
         activityByDate: activityMap,
+        history: completedMilestones.filter(m => m.completedAt).map(m => ({
+          title: m.title, completedAt: m.completedAt,
+        })),
       },
     });
   } catch (error) {

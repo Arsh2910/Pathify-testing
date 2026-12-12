@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 
 export interface IRoadmap {
+  shareToken?: string;
   user: mongoose.Types.ObjectId;
   goal: string;
   targetTimeframe: string;
@@ -11,6 +12,7 @@ export interface IRoadmap {
 
 const roadmapSchema = new mongoose.Schema<IRoadmap>(
   {
+    shareToken: { type: String, unique: true, sparse: true, select: false },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

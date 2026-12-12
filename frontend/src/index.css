@@ -669,128 +669,143 @@ input.input-field.py-2 {
   background: radial-gradient(ellipse at 50% -20%, rgba(63,235,168,0.05) 0%, #000000 55%);
 }
 
-/* ================================================================
-   DESKTOP REPORT CAPTURE LAYOUTS
-   Keep important content large and close enough to survive scaling in reports.
-   ================================================================ */
-.auth-layout {
-  width: min(1120px, 100%);
-  display: grid;
-  grid-template-columns: minmax(310px, 0.9fr) minmax(500px, 1.1fr);
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4.5rem);
+/* Learning workspace */
+.roadmap-detail-header > div {flex-wrap:wrap}
+.roadmap-detail-header > div > div {max-width:100%;overflow-wrap:anywhere}
+.roadmap-detail-header .material-symbols-outlined {width:1em;overflow:hidden}
+.study-tools {overflow-wrap:anywhere}
+.study-tools details {padding:14px 20px}
+.study-tools details + details {border-top:1px solid var(--th-card-border)}
+.study-tools summary {cursor:pointer;font-weight:600;color:var(--th-primary-container)}
+.study-tools p,.study-tools label {font-size:15px;color:var(--th-on-surface-variant);margin-block:10px}
+.study-tools h1 {font:700 30px Manrope,sans-serif}
+.study-tools h2 {font:700 20px Manrope,sans-serif}
+.study-tools ol {list-style:decimal;padding-left:24px}
+.study-tools li {margin:10px 0}
+.study-tools time {color:var(--th-muted);margin-right:10px;font-variant-numeric:tabular-nums}
+.study-tools .input-field {display:block;margin-block:8px}
+.study-tools label {margin-bottom:0}
+.study-tools label .input-field {margin-bottom:0}
+.study-list {max-height:230px;overflow:auto}
+.study-log {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.study-log details + details {border-top:0}
+.study-log:has([open]) {grid-template-columns:1fr}
+@media(max-width:760px){.study-log {grid-template-columns:1fr}}
+:root:not(.dark) {
+  --th-background:#f3f5fa; --th-surface:#ffffff; --th-surface-container-lowest:#fff;
+  --th-surface-container-low:#f8f9fd; --th-surface-container:#eef1f8;
+  --th-surface-container-high:#e1e6f2; --th-surface-container-highest:#d5dcec;
+  --th-on-surface:#171f39; --th-on-background:#171f39; --th-on-surface-variant:#414d68;
+  --th-outline:#58647c; --th-outline-variant:#cbd3e3; --th-muted:#55617b;
+  --th-primary:#252958; --th-primary-container:#4742c5; --th-on-primary:white;
+  --th-secondary:#3934ad; --th-secondary-container:#e0e3ff; --th-tertiary-container:#433ca7;
+  --th-card-bg:white; --th-card-border:#d4daea; --th-card-shadow:0 3px 10px #15215008;
+  --th-nav-bg:#fff; --th-nav-border:#d8deeb; --th-input-bg:#fff; --th-input-border:#aab5cc;
+  --th-input-focus:#514bd6; --th-input-focus-glow:#514bd622;
+  --th-toggle-bg:#eff1f9; --th-toggle-icon:#353c60;
+  --th-streak-bg:#fff2db; --th-streak-border:#eed1a0; --th-streak-color:#914810;
+  --th-next-task-bg:#f4f4ff; --th-next-task-border:#b3b7ec;
+  --th-micro-step-bg:#e8ebff; --th-micro-step-border:#c2c9ef; --th-micro-step-color:#33348a;
+  --th-resource-color:#3534a2; --th-resource-bg:#eceeff; --th-resource-border:#c6caee;
 }
-
-.auth-intro {
-  text-align: left;
-  padding: clamp(1.8rem, 3vw, 3rem);
-  border: 1px solid var(--th-card-border);
-  border-radius: 1.25rem;
-  background: var(--th-surface-container-low);
-  box-shadow: var(--th-card-shadow);
+.dark {
+  color-scheme:dark;
+  --th-background:#101322; --th-surface:#191e31; --th-card-bg:#1b2035;
+  --th-surface-container-low:#161b2e; --th-surface-container:#242b42; --th-surface-container-high:#323a56;
+  --th-nav-bg:#15192b; --th-nav-border:#343c56; --th-card-border:#39415c;
+  --th-primary:#e6e8ff; --th-primary-container:#b1afff; --th-on-primary:#161539;
+  --th-secondary:#bdbfff; --th-muted:#a7b3cf; --th-on-surface-variant:#c1cae0;
+  --th-input-bg:#15192b; --th-input-border:#57627e; --th-outline-variant:#444f6b;
+  --th-input-focus:#aaaaff; --th-input-focus-glow:#aaaaff22; --th-next-task-border:#6266ae;
 }
-
-.auth-intro > a { margin-bottom: 1rem; }
-
-.auth-feature-list {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+.page-bg,.dark .page-bg {background:var(--th-background)}
+.dark .card,.dark .card-flat {background:var(--th-card-bg)}
+:focus-visible {outline:3px solid var(--th-input-focus);outline-offset:3px}
+.auth-layout,.intake-shell,.dashboard-shell,.roadmap-detail-shell {width:min(1180px,100%);margin:auto}
+.auth-layout,.intake-shell,.study-overview {display:grid;gap:1.25rem;align-items:start}
+.auth-layout {max-width:1040px;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;margin:1rem auto;box-shadow:0 12px 42px #1c235812;border-radius:18px}
+.auth-intro,.next-up {background:#232858;color:white;position:relative;overflow:hidden}
+.auth-intro {padding:clamp(26px,4vw,58px);border-radius:18px 0 0 18px;display:flex;flex-direction:column;justify-content:center}
+.auth-intro h1 {font:700 clamp(36px,4vw,54px)/1.09 Manrope,sans-serif;letter-spacing:-.045em;margin:26px 0 16px}
+.auth-intro p,.next-up p {color:#dee3ff;line-height:1.55}
+.auth-intro svg {margin-top:32px;width:100%}
+.auth-form-card {padding:1.5rem 2rem;border-radius:0 18px 18px 0}
+.auth-form-card .my-6 {margin-block:14px}
+.auth-form-card .mt-6 {margin-top:14px}
+.dashboard-shell,.roadmap-detail-shell {padding:96px 22px 46px}
+.study-heading,.trail-top {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.study-heading,.study-overview,.roadmap-detail-header {margin-bottom:24px}
+.study-heading h1,.intake-header h1 {font:700 clamp(26px,3vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.04em}
+.study-overview {grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);align-items:stretch}
+.next-up,.week {padding:24px 28px;border-radius:16px;overflow-wrap:anywhere}
+.next-up::before {content:'';position:absolute;width:270px;height:270px;border:1px solid #9195ff55;border-radius:50%;right:-135px;top:-70px;box-shadow:0 0 0 22px #747aef22,0 0 0 46px #747aef18,0 0 0 72px #747aef12;pointer-events:none}
+.eyebrow {font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c8ccff}
+.week .eyebrow {color:var(--th-muted)}
+.dashboard-shell h2 {font:700 21px/1.3 Manrope,sans-serif;letter-spacing:-.025em}
+.next-up h2 {font-size:26px;margin:8px 0}
+.next-up a {display:inline-flex;gap:14px;background:#ebedff;color:#262665;font-weight:700;border-radius:8px;padding:9px 16px;margin-top:18px;font-size:15px}
+.next-up a:hover {background:white}
+.week h2 {font-size:18px;margin-top:6px}
+.week-bars {display:flex;justify-content:space-between;align-items:end;height:108px;color:var(--th-muted);font-size:13px}
+.week-bars div {display:grid;text-align:center;gap:4px}
+.week-bars i {background:var(--th-primary-container);border-radius:4px;width:24px}
+.dashboard-toolbar {margin-bottom:14px}
+.roadmap-grid,.roadmap-detail-grid {gap:16px}
+.trail {display:flex;flex-direction:column;padding:16px 20px 20px;min-width:0;position:relative}
+.trail:hover {border-color:var(--th-primary-container)}
+.trail-top button {position:relative;z-index:1;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;color:var(--th-muted);border-radius:8px}
+.trail-top button:hover,.trail-top button[aria-pressed=true] {background:var(--th-surface-container);color:var(--th-primary-container)}
+.trail-top button span {font-size:20px;width:1em;overflow:hidden}
+.state {margin-right:auto;display:flex;align-items:center;gap:7px;font-size:14px;text-transform:capitalize}
+.state::before {content:'';width:8px;height:8px;border-radius:50%;background:var(--th-muted)}
+.state.active::before {background:#6059e6}
+.state.completed::before {background:#159168}
+.state.generating::before {background:#d08220}
+.trail h3 {font:700 18px/1.4 Manrope,sans-serif;overflow-wrap:anywhere;margin:12px 0 6px}
+.trail p {color:var(--th-muted);font-size:15px;margin-bottom:20px;text-transform:capitalize}
+.trail a {margin-top:auto;font-weight:600;color:var(--th-primary-container);font-size:15px}
+.trail a::after {content:'';position:absolute;inset:0}
+.intake-shell {grid-template-columns:minmax(0,2fr) minmax(0,3fr);padding-top:22px}
+.intake-header {grid-column:1/-1}
+.intake-header p {color:var(--th-muted);margin-top:5px}
+.intake-blueprints > div:last-child {grid-template-columns:1fr}
+.intake-blueprints button {border-radius:10px;background:var(--th-card-bg);cursor:pointer}
+.intake-blueprints button p {font-size:14px;opacity:1}
+.intake-blueprints button p:last-child {font-size:13px;color:var(--th-muted)}
+.intake-form-card {padding:1.4rem}
+.intake-form-card form {display:grid;gap:18px}
+.intake-form-card form > * {margin-block:0;min-width:0}
+.phase-card > button {padding:1rem}
+@media(max-width:980px){
+  .intake-shell,.auth-layout,.study-overview {grid-template-columns:minmax(0,1fr)}
+  .intake-form-card {grid-row:2}
+  .auth-layout {max-width:540px}
+  .auth-intro {padding:20px 24px;border-radius:16px 16px 0 0}
+  .auth-intro h1 {font-size:25px;margin:0}
+  .auth-intro svg,.auth-intro p,.auth-intro .eyebrow {display:none}
+  .auth-form-card {border-radius:0 0 16px 16px;padding:20px}
 }
-
-.auth-feature {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.8rem 0.9rem;
-  border-radius: 0.75rem;
-  background: var(--th-surface-container);
-  border: 1px solid var(--th-outline-variant);
-  color: var(--th-on-surface);
-  font-size: 0.95rem;
-  font-weight: 600;
+@media(max-width:640px){
+  .glass-nav .streak-badge,.glass-nav button[title^="Command"] {display:none}
+  .glass-nav > div,.glass-nav > div > div {gap:5px;padding-inline:6px}
+  .glass-nav > div > div {padding:0;gap:4px}
+  .glass-nav > div > a span:last-child {font-size:18px!important}
+  .glass-nav .material-symbols-outlined {width:1em;overflow:hidden}
+  .glass-nav .btn-ghost,.glass-nav button[title="Account Settings"] {padding:7px}
+  .dashboard-shell,.roadmap-detail-shell {padding:86px 14px 36px}
+  .study-heading h1 {font-size:23px}
+  .study-heading a {padding:10px;font-size:14px}
+  .week,.next-up,.intake-form-card {padding:18px}
+  .dashboard-toolbar > div {min-width:100%}
+  .intake-blueprints {min-width:0}
+  .intake-blueprints button {min-width:0}
+  .intake-blueprints button p {white-space:normal;display:block}
 }
-
-.auth-form-card { padding: clamp(1.5rem, 2.5vw, 2rem) !important; }
-.auth-form-card .relative.my-6 { margin-top: 1rem !important; margin-bottom: 1rem !important; }
-.auth-form-card .mt-6 { margin-top: 1rem !important; }
-
-.dashboard-shell,
-.roadmap-detail-shell {
-  width: min(1440px, 100%);
-  margin: 0 auto;
-  padding: 5.25rem clamp(1.25rem, 3vw, 2.75rem) 2.5rem;
-}
-
-.dashboard-hero { margin-bottom: 1.25rem; }
-.dashboard-toolbar { margin-bottom: 1rem; }
-.roadmap-grid { gap: 1.25rem; }
-
-.roadmap-card {
-  min-height: 190px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.intake-shell {
-  width: min(1180px, 100%);
-  display: grid;
-  grid-template-columns: minmax(320px, 0.78fr) minmax(580px, 1.22fr);
-  gap: 1.5rem 2rem;
-  align-items: start;
-}
-
-.intake-header {
-  grid-column: 1 / -1;
-  margin-bottom: 0.25rem;
-}
-
-.intake-blueprints {
-  position: sticky;
-  top: 5.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--th-card-border);
-  border-radius: 1rem;
-  background: var(--th-surface-container-low);
-}
-
-.intake-blueprints > div:last-child { grid-template-columns: 1fr; }
-.intake-form-card { padding: 1.3rem 1.6rem !important; }
-.intake-form-card form { gap: 0.8rem; }
-.intake-form-card .mt-3 { margin-top: 0.5rem !important; }
-.intake-form-card .mt-4 { margin-top: 0.6rem !important; }
-.intake-form-card label.p-3 { padding: 0.55rem 0.75rem !important; }
-.roadmap-detail-header { margin-bottom: 1.25rem; }
-
-.roadmap-detail-grid {
-  gap: 1.25rem;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-}
-
-.phase-card > button { padding: 1rem 1.15rem; }
-
-@media (min-width: 1024px) {
-  .roadmap-detail-grid > aside { grid-column: span 3 / span 3; }
-  .roadmap-detail-grid > main { grid-column: span 9 / span 9; }
-}
-
-@media (max-width: 900px) {
-  .auth-layout,
-  .intake-shell { grid-template-columns: 1fr; }
-  .auth-intro { text-align: center; }
-  .auth-feature-list { grid-template-columns: repeat(3, 1fr); }
-  .intake-header { grid-column: 1; }
-  .intake-blueprints { position: static; }
-  .intake-blueprints > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 640px) {
-  .auth-feature-list { grid-template-columns: 1fr; }
-  .auth-intro { padding: 1.25rem; }
-  .dashboard-shell,
-  .roadmap-detail-shell { padding: 5rem 1rem 2rem; }
-  .intake-blueprints > div:last-child { grid-template-columns: 1fr; }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after {animation:none!important;transition:none!important}}
+@media(min-width:981px) and (max-height:820px){
+  .intake-shell {padding-top:14px;gap:14px 20px}
+  .intake-blueprints button {padding-block:7px}
+  .intake-form-card form {gap:14px}
 }
 
 /* ================================================================

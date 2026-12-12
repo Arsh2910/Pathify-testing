@@ -4,6 +4,7 @@ import useRoadmapStore from '../store/roadmapStore';
 import useAuthStore from '../store/authStore';
 import PhaseAccordion from '../components/PhaseAccordion';
 import NextTaskCard from '../components/NextTaskCard';
+import RoadmapTools from '../components/RoadmapTools';
 import ResourceDrawer from '../components/ResourceDrawer';
 import { exportRoadmapToCalendar } from '../utils/calendarExport';
 import { toast } from '../store/toastStore';
@@ -131,7 +132,7 @@ export default function RoadmapDetail() {
     );
   }
 
-  if (!currentRoadmap) return null;
+  if (!currentRoadmap || currentRoadmap._id !== id) return null;
 
   const progressPercent = progress
     ? Math.round((progress.completed / Math.max(progress.total, 1)) * 100)
@@ -225,6 +226,7 @@ export default function RoadmapDetail() {
           )}
         </div>
       </header>
+      {!isGenerating && <RoadmapTools key={id} map={currentRoadmap} phases={phases} />}
 
       {/* Generating banner */}
       {isGenerating && (
