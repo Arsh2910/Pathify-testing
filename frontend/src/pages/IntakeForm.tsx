@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import useRoadmapStore from '../store/roadmapStore';
 
 const timeframeOptions = [
@@ -81,10 +81,11 @@ export default function IntakeForm() {
   const navigate = useNavigate();
   const { createRoadmap } = useRoadmapStore();
 
-  const [goal, setGoal] = useState('');
-  const [targetTimeframe, setTargetTimeframe] = useState('1 month');
-  const [skillLevel, setSkillLevel] = useState('beginner');
-  const [hoursPerDay, setHoursPerDay] = useState(1);
+  const draft = useLocation().state?.meadow;
+  const [goal, setGoal] = useState<string>(draft?.goal ?? '');
+  const [targetTimeframe, setTargetTimeframe] = useState<string>(draft?.targetTimeframe ?? '1 month');
+  const [skillLevel, setSkillLevel] = useState<string>(draft?.skillLevel ?? 'beginner');
+  const [hoursPerDay, setHoursPerDay] = useState<number>(draft?.hoursPerDay ?? 1);
   const [selectedBlueprint, setSelectedBlueprint] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

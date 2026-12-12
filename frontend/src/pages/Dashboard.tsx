@@ -102,7 +102,7 @@ export default function Dashboard() {
     <main className="page-bg min-h-screen dashboard-shell">
       <header className="study-heading">
         <h1>My learning</h1>
-        <Link to="/new" className="btn-primary">＋ New roadmap</Link>
+        <Link to="/meadow" className="btn-primary">＋ New roadmap</Link>
       </header>
       {!loading && !error && roadmaps.length > 0 &&
         <StudyOverview key={user?._id + ':' + roadmaps.length} focus={focus} pinned={!!focus && focus._id === pin} />}

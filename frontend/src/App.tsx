@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import Meadow from './pages/Meadow';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import ToastContainer from './components/ToastContainer';
@@ -20,7 +21,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const { token, checkAuth } = useAuthStore();
+  const { token, checkAuth, isAuthenticated } = useAuthStore();
 
   useEffect(() => {
     if (token) {
@@ -31,10 +32,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
-        <Navbar />
-        <CommandPalette />
         <ToastContainer />
         <Routes>
+          <Route path="/meadow" element={<Meadow />} />
+          {!isAuthenticated && <Route path="/" element={<Meadow />} />}
+          <Route element={<><Navbar /><CommandPalette /><Outlet /></>}>
           <Route path="/shared/:token" element={<SharedRoadmap />} />
           {/* Public Auth */}
           <Route path="/login" element={<AuthPage initialTab="login" />} />
@@ -43,14 +45,7 @@ export default function App() {
           <Route path="/reset-password" element={<AuthPage initialTab="reset" />} />
 
           {/* Protected Application Routes */}
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
+          {isAuthenticated && <Route path="/" element={<Dashboard />} />}
           <Route
             path="/new"
             element={
@@ -78,6 +73,7 @@ export default function App() {
 
           {/* 404 Dedicated Route */}
           <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </ErrorBoundary>

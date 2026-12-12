@@ -1,0 +1,96 @@
+.meadow {
+  --ink: #111115;
+  --unit: clamp(7px, 1svh, 12px);
+  min-height: max(100svh, 680px);
+  padding: calc(2.5 * var(--unit)) 4vw 0;
+  background: #c6e6ff url('/meadow.png') center / 100% 100% no-repeat;
+  color: var(--ink);
+  color-scheme: light;
+  text-align: center;
+  font: 500 clamp(15px, 1.85svh, 21px)/1.4 Manrope, Arial, sans-serif;
+}
+.meadow :is(button,select) { cursor: pointer; }
+.meadow :focus-visible { outline: 3px solid #3154b0; outline-offset: 2px; }
+.meadow nav, .meadow-goal {
+  margin: auto;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px;
+  border-radius: calc(1.9 * var(--unit));
+  min-height: calc(6.5 * var(--unit));
+}
+.meadow nav { width: min(76vw, 1280px); padding-inline: 1.3em .65em; }
+.woven, .meadow-links, .meadow-action, .meadow-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+}
+.woven { font-size: 1.35em; font-weight: 800; letter-spacing: -.055em; gap: .34em; }
+.woven svg { width: 1.8em; }
+.meadow-links { gap: 3vw; margin-right: 4vw; }
+.meadow-links button:hover, .meadow select:hover { text-decoration: underline; }
+.meadow .meadow-action {
+  background: var(--ink);
+  color: white;
+  border-radius: .72em;
+  font-weight: 700;
+  padding: .54em 1.3em;
+  white-space: nowrap;
+}
+.meadow-action span { font: 1.2em/1 Arial, sans-serif; }
+.meadow .meadow-action:hover { background: #31313b; }
+.meadow h1 {
+  margin: calc(6.4 * var(--unit)) auto calc(3.1 * var(--unit));
+  font-size: min(10vw, 8.4 * var(--unit));
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+.meadow em {
+  display: block;
+  font: italic 1.8em/.84 'Times New Roman', serif;
+  letter-spacing: -.055em;
+  word-spacing: .045em;
+}
+.meadow-goal { width: clamp(570px, 50vw, 900px); }
+.meadow-goal input { flex: 1; min-width: 0; padding: .3em .72em; font-size: 1.18em; }
+.meadow-goal input::placeholder { color: #343439; opacity: 1; }
+.meadow-options { margin: .6em auto; gap: .85em; }
+.meadow select { appearance: none; field-sizing: content; text-align: center; padding: .4em .2em; }
+.meadow dialog {
+  margin: auto;
+  width: min(92vw, 455px);
+  border-radius: 20px;
+  padding: 26px;
+  text-align: left;
+  background: white;
+  color: var(--ink);
+}
+.meadow dialog::backdrop { background: #15274457; backdrop-filter: blur(6px); }
+.meadow dialog h2 { font-size: 1.3em; font-weight: 700; margin-bottom: 1em; }
+.meadow dialog button:first-child { float: right; font-size: 1.6em; line-height: 1; }
+.meadow dialog button:not(:first-child) { display: block; width: 100%; text-align: left; padding: .85em 0; border-top: 1px solid #ddd; }
+.meadow dialog button:hover { color: #3154b0; }
+.meadow ol { list-style: decimal; padding-left: 1.2em; }
+.meadow li { margin: .8em 0; }
+@media (max-aspect-ratio: 6/5) {
+  .meadow { background-size: cover; background-position: 79% center; }
+}
+@media (max-width: 960px) {
+  .meadow nav { width: 100%; }
+  .meadow-links { margin: 0; }
+}
+@media (max-width: 740px) {
+  .meadow { min-height: max(100svh, 740px); font-size: 14px; }
+  .meadow nav { position: relative; padding: 7px 7px 7px 13px; }
+  .meadow-links { position: absolute; top: 112%; left: 0; width: 100%; gap: 7vw; }
+  .meadow-links button { padding: 5px 0; }
+  .meadow h1 { margin: max(60px, 8svh) auto 25px; font-size: min(11.3vw, 7svh); }
+  .meadow-goal { width: min(100%, 480px); flex-direction: column; align-items: stretch; }
+  .meadow-goal input { font-size: 16px; padding: 9px; }
+  .meadow-action { padding-inline: .85em; }
+  .meadow-options { width: fit-content; gap: 1vw; background: #ffffffde; border-radius: 12px; padding: 2px 7px; font-size: clamp(12px,3.5vw,15px); }
+}

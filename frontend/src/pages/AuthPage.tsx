@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useGoogleLogin } from "@react-oauth/google";
 import useAuthStore from "../store/authStore";
 import { fireConfetti } from "../utils/confetti";
@@ -118,6 +118,8 @@ export default function AuthPage({ initialTab = "login" }: AuthPageProps) {
   const { login, register, googleLogin, forgotPassword, resetPassword } =
     useAuthStore();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const afterAuth = () => navigate(state?.meadow ? "/new" : "/", { state, replace: true });
 
   // Cooldown timer for resending reset code
   useEffect(() => {
@@ -185,7 +187,7 @@ export default function AuthPage({ initialTab = "login" }: AuthPageProps) {
     setSuccessMsg("");
     try {
       await login(loginEmail, loginPassword);
-      navigate("/");
+      afterAuth();
     } catch (err) {
       setError(
         (err as { response?: { data?: { message?: string } } }).response?.data
@@ -213,7 +215,7 @@ export default function AuthPage({ initialTab = "login" }: AuthPageProps) {
     setSuccessMsg("");
     try {
       await register(regEmail.toLowerCase().trim(), regPassword, regName);
-      navigate("/");
+      afterAuth();
     } catch (err) {
       setError(
         (err as { response?: { data?: { message?: string } } }).response?.data
@@ -303,7 +305,7 @@ export default function AuthPage({ initialTab = "login" }: AuthPageProps) {
       await resetPassword(forgotEmail || loginEmail, resetCode, newPassword);
       setSuccessMsg("Password successfully reset! Logging you in...");
       fireConfetti();
-      setTimeout(() => navigate("/"), 1100);
+      setTimeout(afterAuth, 1100);
     } catch (err) {
       setError(
         (err as { response?: { data?: { message?: string } } }).response?.data
@@ -1370,7 +1372,7 @@ export default function AuthPage({ initialTab = "login" }: AuthPageProps) {
                     setError("");
                     try {
                       await googleLogin(accessToken);
-                      navigate("/");
+                      afterAuth();
                     } catch (err) {
                       setError(
                         (err as { response?: { data?: { message?: string } } })
