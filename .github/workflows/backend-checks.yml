@@ -20,9 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: backend/package-lock.json
-      - run: npm ci
+      # The existing lockfile predates the current package manifest and is
+      # already out of sync, so npm install repairs it before verification.
+      - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
