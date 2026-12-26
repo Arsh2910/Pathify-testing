@@ -90,7 +90,7 @@ userSchema.methods.comparePassword = async function (
 
 userSchema.methods.createPasswordResetToken = function (): string {
   // Generate a secure 6-digit code
-  const resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+  const resetCode = crypto.randomInt(100000, 1_000_000).toString();
 
   this.passwordResetToken = crypto
     .createHash("sha256")
