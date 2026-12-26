@@ -125,13 +125,23 @@ export async function regeneratePhaseService(
     isCompleted: false,
   }));
 
-  const inserted = await Milestone.insertMany(replacements);
+  const oldIds = previousMilestones.map((milestone) => milestone._id);
+  const session = await mongoose.startSession();
+
   try {
-    const oldIds = previousMilestones.map((milestone) => milestone._id);
-    if (oldIds.length) await Milestone.deleteMany({ _id: { $in: oldIds }, phase: phase._id });
-  } catch (error) {
-    await Milestone.deleteMany({ _id: { $in: inserted.map((milestone) => milestone._id) } });
-    throw error;
+    // Both writes commit together. If either fails, MongoDB rolls back the
+    // replacement insert and the old milestones remain visible.
+    await session.withTransaction(async () => {
+      await Milestone.insertMany(replacements, { session });
+      if (oldIds.length) {
+        await Milestone.deleteMany(
+          { _id: { $in: oldIds }, phase: phase._id },
+          { session },
+        );
+      }
+    });
+  } finally {
+    await session.endSession();
   }
 
   return Milestone.find({ phase: phase._id }).sort("order");
