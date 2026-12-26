@@ -7,7 +7,7 @@ import roadmapRoutes from "./routes/roadmap.routes";
 import milestoneRoutes from "./routes/milestone.routes";
 import globalErrorHandler from "./middlewares/error.middleware";
 import AppError from "./utils/appError";
-import { getAllowedOrigins } from "./utils/corsOrigins";
+import { getAllowedOrigins, isAllowedOrigin } from "./utils/corsOrigins";
 
 const app = express();
 
@@ -20,7 +20,7 @@ const allowedOrigins = getAllowedOrigins();
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.has(origin)) {
+      if (isAllowedOrigin(origin, allowedOrigins)) {
         return callback(null, true);
       }
       return callback(new AppError("Origin is not allowed by CORS", 403));
