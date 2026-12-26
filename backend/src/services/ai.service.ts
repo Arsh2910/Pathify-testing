@@ -29,6 +29,7 @@ export interface RoadmapGenerationContext {
   totalAvailableHours: number;
   phaseAvailableHours: number;
   previouslyCoveredTopics: string[];
+  upcomingPhaseTopics: string[];
 }
 
 const apiKey = process.env.GEMINI_API_KEY;
@@ -160,10 +161,11 @@ Generate sequential, highly practical learning milestones for a learner with the
 - This phase's proportional time allocation: ${roadmapContext?.phaseAvailableHours ?? "not supplied"} study hours
 - Phase position: ${roadmapContext ? `${roadmapContext.phaseOrder} of ${roadmapContext.totalPhases}` : "not supplied"}
 - Topics already covered in earlier phases: ${roadmapContext?.previouslyCoveredTopics.join("; ") || "None supplied"}
+- Topics reserved for later phases: ${roadmapContext?.upcomingPhaseTopics.join("; ") || "None supplied"}
 
 Roadmap planning rules:
 - Treat the time budget as one shared budget across the entire roadmap, not a fresh allowance for each phase.
-- Focus this phase on its distinct learning objectives. Do not repeat topics already covered in earlier phases; build on them instead.
+- Focus this phase on its distinct learning objectives. Do not repeat topics already covered in earlier phases or prematurely teach topics reserved for later phases; build on prerequisites instead.
 - Estimate realistic time boxes for the learner's available daily hours and target timeframe.
 - Respect prerequisites, and include deliberate practice, review, and application rather than only introducing new content.
 
