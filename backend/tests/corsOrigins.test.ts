@@ -20,6 +20,11 @@ test("development adds the local Vite origin", () => {
   assert.equal(isAllowedOrigin("http://localhost:5173", allowed), true);
 });
 
+test("does not silently allow localhost when deployment mode is unspecified", () => {
+  const allowed = getAllowedOrigins({ CLIENT_URL: "https://app.example.com" });
+  assert.equal(allowed.has("http://localhost:5173"), false);
+});
+
 test("requests without an Origin header remain usable", () => {
   assert.equal(isAllowedOrigin(undefined, new Set()), true);
 });
