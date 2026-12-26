@@ -48,6 +48,9 @@ export async function populateRoadmap(
           totalAvailableHours,
           phaseAvailableHours: totalAvailableHours / phaseTemplates.length,
           previouslyCoveredTopics: completedMilestoneTitles,
+          upcomingPhaseTopics: phaseTemplates
+            .filter((phase) => phase.order > pTemplate.order)
+            .map((phase) => phase.title),
         },
       );
 
@@ -130,6 +133,9 @@ export async function regeneratePhaseService(
       totalAvailableHours,
       phaseAvailableHours: totalAvailableHours / phaseTemplates.length,
       previouslyCoveredTopics: previousPhaseMilestones.map((milestone) => milestone.title),
+      upcomingPhaseTopics: roadmapPhases
+        .filter((item) => item.order > phase.order)
+        .map((item) => item._id.toString()),
     },
   );
 
