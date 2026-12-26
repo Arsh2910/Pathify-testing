@@ -27,6 +27,7 @@ export interface RoadmapGenerationContext {
   phaseOrder: number;
   totalPhases: number;
   totalAvailableHours: number;
+  phaseAvailableHours: number;
   previouslyCoveredTopics: string[];
 }
 
@@ -156,6 +157,7 @@ Generate sequential, highly practical learning milestones for a learner with the
 - Available Study Time: ${hoursPerDay} hours/day
 - Current Phase: "${phaseTitle}"
 - Roadmap-wide study budget: ${roadmapContext?.totalAvailableHours ?? "not supplied"} total study hours
+- This phase's proportional time allocation: ${roadmapContext?.phaseAvailableHours ?? "not supplied"} study hours
 - Phase position: ${roadmapContext ? `${roadmapContext.phaseOrder} of ${roadmapContext.totalPhases}` : "not supplied"}
 - Topics already covered in earlier phases: ${roadmapContext?.previouslyCoveredTopics.join("; ") || "None supplied"}
 
