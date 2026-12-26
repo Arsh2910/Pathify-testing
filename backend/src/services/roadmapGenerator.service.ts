@@ -112,7 +112,7 @@ export async function regeneratePhaseService(
   const previousPhaseIds = roadmapPhases
     .filter((item) => item.order < phase.order)
     .map((item) => item._id);
-  const previousMilestones = previousPhaseIds.length
+  const previousPhaseMilestones = previousPhaseIds.length
     ? await Milestone.find({ phase: { $in: previousPhaseIds } }).select("title").lean()
     : [];
   const phaseTemplates = templateService.getPhaseTemplates(roadmap.goal);
@@ -129,7 +129,7 @@ export async function regeneratePhaseService(
       totalPhases: phaseTemplates.length,
       totalAvailableHours,
       phaseAvailableHours: totalAvailableHours / phaseTemplates.length,
-      previouslyCoveredTopics: previousMilestones.map((milestone) => milestone.title),
+      previouslyCoveredTopics: previousPhaseMilestones.map((milestone) => milestone.title),
     },
   );
 
