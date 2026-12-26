@@ -110,8 +110,11 @@ GEMINI_API_KEY=your_gemini_api_key
 PORT=5000
 CLIENT_URL=http://localhost:5173
 # Production: set CLIENT_URL to your deployed frontend origin.
-# Add extra origins as a comma-separated list in CORS_ORIGINS.
+# Optional additional origins, comma-separated:
+CORS_ORIGINS=
 ```
+
+Production phase regeneration uses MongoDB transactions, so use MongoDB Atlas or another replica-set deployment (standalone MongoDB does not support transactions).
 
 Run it:
 
