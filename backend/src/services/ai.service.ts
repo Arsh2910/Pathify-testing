@@ -23,6 +23,13 @@ export interface UserPreferences {
   hoursPerDay: number;
 }
 
+export interface RoadmapGenerationContext {
+  phaseOrder: number;
+  totalPhases: number;
+  totalAvailableHours: number;
+  previouslyCoveredTopics: string[];
+}
+
 const apiKey = process.env.GEMINI_API_KEY;
 
 if (!apiKey) {
@@ -133,6 +140,7 @@ export async function generateMilestonesForPhase(
   goal: string,
   userPreferences: UserPreferences,
   timeframe: string,
+  roadmapContext?: RoadmapGenerationContext,
 ): Promise<Milestone[]> {
   const { skillLevel, hoursPerDay } = userPreferences;
   const sanitizedGoal = goal.replace(/[<>]/g, "").trim();
@@ -147,6 +155,15 @@ Generate sequential, highly practical learning milestones for a learner with the
 - User Skill Level: ${skillLevel}
 - Available Study Time: ${hoursPerDay} hours/day
 - Current Phase: "${phaseTitle}"
+- Roadmap-wide study budget: ${roadmapContext?.totalAvailableHours ?? "not supplied"} total study hours
+- Phase position: ${roadmapContext ? `${roadmapContext.phaseOrder} of ${roadmapContext.totalPhases}` : "not supplied"}
+- Topics already covered in earlier phases: ${roadmapContext?.previouslyCoveredTopics.join("; ") || "None supplied"}
+
+Roadmap planning rules:
+- Treat the time budget as one shared budget across the entire roadmap, not a fresh allowance for each phase.
+- Focus this phase on its distinct learning objectives. Do not repeat topics already covered in earlier phases; build on them instead.
+- Estimate realistic time boxes for the learner's available daily hours and target timeframe.
+- Respect prerequisites, and include deliberate practice, review, and application rather than only introducing new content.
 
 Strict Milestone & Resource Requirements:
 1. Generate 3 to 6 actionable milestones tailored specifically to the "${phaseTitle}" phase and user's ${skillLevel} level.
