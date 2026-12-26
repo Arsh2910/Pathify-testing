@@ -13,8 +13,34 @@ const app = express();
 // Set security HTTP headers
 app.use(helmet());
 
-// Enable CORS
-app.use(cors());
+// Allow only explicitly configured browser origins. Requests without an Origin
+// header (e.g. server-to-server health checks) are not browser CORS requests.
+const configuredOrigins = [
+  process.env.CLIENT_URL,
+  ...(process.env.CORS_ORIGINS || "").split(","),
+]
+  .map((origin) => origin?.trim())
+  .filter((origin): origin is string => Boolean(origin));
+
+if (process.env.NODE_ENV !== "production") {
+  configuredOrigins.push("http://localhost:5173");
+}
+
+const allowedOrigins = new Set(configuredOrigins);
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin)) {
+        return callback(null, true);
+      }
+      return callback(new AppError("Origin is not allowed by CORS", 403));
+    },
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+    optionsSuccessStatus: 204,
+  }),
+);
 
 // General rate limiter: max 600 requests per 15 minutes per IP
 const generalLimiter = rateLimit({
@@ -29,7 +55,7 @@ const generalLimiter = rateLimit({
 });
 app.use("/api", generalLimiter);
 
-// Auth rate limiter: max 50 requests per 15 minutes per IP (protects brute-force & email resets)
+// Auth rate limiter: max 50 requests per 15 minutes per IP
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 50,
