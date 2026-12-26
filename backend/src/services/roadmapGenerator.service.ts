@@ -46,6 +46,7 @@ export async function populateRoadmap(
           phaseOrder: pTemplate.order,
           totalPhases: phaseTemplates.length,
           totalAvailableHours,
+          phaseAvailableHours: totalAvailableHours / phaseTemplates.length,
           previouslyCoveredTopics: completedMilestoneTitles,
         },
       );
@@ -105,11 +106,31 @@ export async function regeneratePhaseService(
     hoursPerDay: roadmap.hoursPerDay,
   };
 
+  const roadmapPhases = await Phase.find({ roadmap: roadmap._id })
+    .sort("order")
+    .select("_id order");
+  const previousPhaseIds = roadmapPhases
+    .filter((item) => item.order < phase.order)
+    .map((item) => item._id);
+  const previousMilestones = previousPhaseIds.length
+    ? await Milestone.find({ phase: { $in: previousPhaseIds } }).select("title").lean()
+    : [];
+  const phaseTemplates = templateService.getPhaseTemplates(roadmap.goal);
+  const totalAvailableHours =
+    estimateTimeframeDays(roadmap.targetTimeframe) * roadmap.hoursPerDay * (5 / 7);
+
   const milestonesData = await aiService.generateMilestonesForPhase(
     phase.title,
     roadmap.goal,
     userPreferences,
     roadmap.targetTimeframe,
+    {
+      phaseOrder: phase.order,
+      totalPhases: phaseTemplates.length,
+      totalAvailableHours,
+      phaseAvailableHours: totalAvailableHours / phaseTemplates.length,
+      previouslyCoveredTopics: previousMilestones.map((milestone) => milestone.title),
+    },
   );
 
   if (!Array.isArray(milestonesData) || milestonesData.length === 0) {
