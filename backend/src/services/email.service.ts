@@ -71,16 +71,11 @@ export async function sendPasswordResetEmail(
   const transporter = createTransporter();
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
 
-  // If no email delivery mechanism is configured, log fallback for local testing
+  // Do not write reset codes or reset links to application logs.
+  // Development callers receive the code through the explicitly dev-only API response.
   if (!resendApiKey && !transporter) {
-    console.log(
-      `\n=======================================================\n` +
-        `[GoalWeave Email] ⚠️ Dev Mode (No Resend API Key or SMTP credentials configured)\n` +
-        `Recipient: ${toEmail}\n` +
-        `6-Digit Code: ${resetCode}\n` +
-        `Direct Reset Link: ${resetLink}\n` +
-        `To send real emails, set RESEND_API_KEY or GMAIL_USER & GMAIL_APP_PASSWORD in backend/.env\n` +
-        `=======================================================\n`,
+    console.warn(
+      "[GoalWeave Email] Delivery is not configured; password reset email was not sent.",
     );
     return { sent: false, devMode: true };
   }
