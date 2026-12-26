@@ -207,13 +207,15 @@ export const forgotPassword = async (
       });
     }
 
-    // Dev mode fallback: credentials missing or send failed
+    // Never expose a reset code in production when email delivery fails.
+    // Local development can still use the code to test the flow without SMTP.
+    const isDevelopment = process.env.NODE_ENV !== "production";
     res.status(200).json({
       status: "success",
-      message: emailResult.error
-        ? `Could not deliver email (${emailResult.error}). Falling back to dev mode.`
-        : "Password reset code generated (Dev Mode: SMTP not configured in .env).",
-      resetCode, // exposed only in dev fallback
+      message: isDevelopment
+        ? "Email delivery is not configured. Use the development reset code."
+        : "If an account with that email exists, password reset instructions will be sent.",
+      ...(isDevelopment ? { resetCode } : {}),
       emailSent: false,
     });
   } catch (err) {
