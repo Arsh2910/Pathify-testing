@@ -118,6 +118,12 @@ export async function regeneratePhaseService(
   const previousPhaseMilestones = previousPhaseIds.length
     ? await Milestone.find({ phase: { $in: previousPhaseIds } }).select("title").lean()
     : [];
+  const upcomingPhaseIds = roadmapPhases
+    .filter((item) => item.order > phase.order)
+    .map((item) => item._id);
+  const upcomingPhaseMilestones = upcomingPhaseIds.length
+    ? await Milestone.find({ phase: { $in: upcomingPhaseIds } }).select("title").lean()
+    : [];
   const phaseTemplates = templateService.getPhaseTemplates(roadmap.goal);
   const totalAvailableHours =
     estimateTimeframeDays(roadmap.targetTimeframe) * roadmap.hoursPerDay * (5 / 7);
@@ -133,9 +139,7 @@ export async function regeneratePhaseService(
       totalAvailableHours,
       phaseAvailableHours: totalAvailableHours / phaseTemplates.length,
       previouslyCoveredTopics: previousPhaseMilestones.map((milestone) => milestone.title),
-      upcomingPhaseTopics: roadmapPhases
-        .filter((item) => item.order > phase.order)
-        .map((item) => item._id.toString()),
+      upcomingPhaseTopics: upcomingPhaseMilestones.map((milestone) => milestone.title),
     },
   );
 
