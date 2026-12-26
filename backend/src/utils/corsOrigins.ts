@@ -17,7 +17,7 @@ export const getAllowedOrigins = (
     .map((origin) => normalizeOrigin(origin))
     .filter((origin): origin is string => Boolean(origin));
 
-  if (env.NODE_ENV !== "production") {
+  if (env.NODE_ENV === "development" || env.NODE_ENV === "test") {
     origins.push("http://localhost:5173");
   }
 
