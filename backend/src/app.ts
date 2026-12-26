@@ -7,6 +7,7 @@ import roadmapRoutes from "./routes/roadmap.routes";
 import milestoneRoutes from "./routes/milestone.routes";
 import globalErrorHandler from "./middlewares/error.middleware";
 import AppError from "./utils/appError";
+import { getAllowedOrigins } from "./utils/corsOrigins";
 
 const app = express();
 
@@ -15,18 +16,7 @@ app.use(helmet());
 
 // Allow only explicitly configured browser origins. Requests without an Origin
 // header (e.g. server-to-server health checks) are not browser CORS requests.
-const configuredOrigins = [
-  process.env.CLIENT_URL,
-  ...(process.env.CORS_ORIGINS || "").split(","),
-]
-  .map((origin) => origin?.trim())
-  .filter((origin): origin is string => Boolean(origin));
-
-if (process.env.NODE_ENV !== "production") {
-  configuredOrigins.push("http://localhost:5173");
-}
-
-const allowedOrigins = new Set(configuredOrigins);
+const allowedOrigins = getAllowedOrigins();
 app.use(
   cors({
     origin(origin, callback) {
