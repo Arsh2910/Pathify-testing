@@ -1,8 +1,8 @@
 import Roadmap from "../models/Roadmap.model";
 import Phase from "../models/Phase.model";
 import Milestone from "../models/Milestone.model";
-import aiService from "../services/ai.service";
-import { populateRoadmap } from "../services/roadmapGenerator.service";
+import { populateRoadmap, regeneratePhaseService } from "../services/roadmapGenerator.service";
+import mongoose from "mongoose";
 import { getRoadmapProgress } from "../services/progress.service";
 import AppError from "../utils/appError";
 import type { Request, Response, NextFunction } from "express";
@@ -156,44 +156,11 @@ export async function regeneratePhase(
   next: NextFunction,
 ) {
   try {
-    const { id: roadmapId, phaseId } = req.params;
-    const userId = req.user!._id;
-
-    const roadmap = await Roadmap.findOne({ _id: roadmapId, user: userId });
-    if (!roadmap) return next(new AppError("Roadmap not found", 404));
-
-    const phase = await Phase.findOne({ _id: phaseId, roadmap: roadmap._id });
-    if (!phase) return next(new AppError("Phase not found", 404));
-
-    const userPreferences = {
-      skillLevel: roadmap.skillLevel,
-      hoursPerDay: roadmap.hoursPerDay,
-    };
-
-    await Milestone.deleteMany({ phase: phase._id });
-
-    const milestonesData = await aiService.generateMilestonesForPhase(
-      phase.title,
-      roadmap.goal,
-      userPreferences,
-      roadmap.targetTimeframe,
+    const milestones = await regeneratePhaseService(
+      new mongoose.Types.ObjectId(req.params.phaseId),
+      new mongoose.Types.ObjectId(req.params.id),
+      req.user!._id,
     );
-
-    const existingMax = await Milestone.findOne({})
-      .sort("-order")
-      .select("order");
-    let order = (existingMax?.order || 0) + 1;
-
-    const milestonesToInsert = milestonesData.map((m) => ({
-      ...m,
-      phase: phase._id,
-      order: order++,
-    }));
-
-    await Milestone.insertMany(milestonesToInsert);
-
-    const milestones = await Milestone.find({ phase: phase._id }).sort("order");
-
     res.status(200).json({ status: "success", data: { milestones } });
   } catch (error) {
     next(error);
